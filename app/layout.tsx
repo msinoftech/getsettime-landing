@@ -68,7 +68,7 @@ export default function RootLayout({ children, }: Readonly<{ children: React.Rea
           `}
         </Script>
 
-        {/* <Script src="//code.jivosite.com/widget/43NbnJgLyO" strategy="lazyOnload"></Script> */}
+        <Script src="//code.jivosite.com/widget/43NbnJgLyO" strategy="lazyOnload"></Script>
       </head>
 
       <body className={`${roboto.variable}`}>
