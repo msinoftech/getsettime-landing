@@ -4,7 +4,7 @@
 
 ## Product and support
 
-- [Overview](https://www.getsettime.com/): How online booking, team calendars, and WhatsApp and email reminders work.
+- [Overview](https://www.getsettime.com): How online booking, team calendars, and WhatsApp and email reminders work.
 - [Features](https://www.getsettime.com/features): Explore scheduling tools and booking workflows.
 - [Pricing](https://www.getsettime.com/pricing): Check current plans, booking allowances, and offer terms.
 - [Contact](https://www.getsettime.com/contact-us): Get help or ask about using GetSetTime for your business.

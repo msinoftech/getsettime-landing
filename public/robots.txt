@@ -1,0 +1,12 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /form-test
+Disallow: /features-old
+
+# Host
+Host: https://www.getsettime.com
+
+# Sitemaps
+Sitemap: https://www.getsettime.com/sitemap.xml
