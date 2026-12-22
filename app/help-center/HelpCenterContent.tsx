@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { helpSections, getHelpCategories } from "@/lib/help-center-data";
 import { BASE_URL, contactInfo, LOGIN_URL } from "@/lib/config";
+import Button from "../component/ui/button/Button";
 
 export default function HelpCenterContent() {
   const categories = getHelpCategories();
@@ -56,7 +57,7 @@ export default function HelpCenterContent() {
           <div className="space-y-6">
             {categories.map((category) => (
               <div key={category}>
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                <div className="mb-2 text-sm font-semibold uppercase tracking-wider text-indigo-600">
                   {category}
                 </div>
                 <ul className="space-y-1">
@@ -98,7 +99,7 @@ export default function HelpCenterContent() {
               Chat with our team or send us a message — we typically reply within 2 minutes.
             </p>
             <Link
-              href={`${BASE_URL}/contact-us`}
+              href={`${BASE_URL}/support`}
               className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700"
             >
               Contact support
@@ -120,10 +121,10 @@ export default function HelpCenterContent() {
               className="scroll-mt-28 rounded-2xl border border-neutral-100 bg-white p-6 drop-shadow-sm sm:p-8"
             >
               <div className="mb-4 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
+                <span className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-sm font-semibold text-indigo-700">
                   {section.category}
                 </span>
-                <span className="text-xs text-neutral-400">Guide {index + 1} of {helpSections.length}</span>
+                <span className="text-sm text-neutral-400">Guide {index + 1} of {helpSections.length}</span>
               </div>
 
               <h2 className="text-xl font-bold text-neutral-900 sm:text-2xl">{section.title}</h2>
@@ -163,19 +164,8 @@ export default function HelpCenterContent() {
               Put these guides into action — create your account and start accepting online bookings today.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href={`mailto:${contactInfo.email}`}
-                className="inline-flex items-center rounded-xl text-sm font-medium text-white"
-              >
-                Email: {contactInfo.email}
-              </Link>
-              <Link
-                href={LOGIN_URL}
-                target="_blank"
-                className="inline-flex items-center rounded-xl bg-white px-4 py-3 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-50"
-              >
-                Go to dashboard
-              </Link>
+              <Link href={`mailto:${contactInfo.email}`} className="inline-flex items-center rounded-xl text-sm font-medium text-white">Email: {contactInfo.email}</Link>
+              <Button buttonLink={`${LOGIN_URL}`} buttonText="Go to dashboard" ariaLabel="Go to dashboard" tone="light" className="gap-2" />
             </div>
           </div>
         </div>

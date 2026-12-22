@@ -1,8 +1,8 @@
 "use client";
-import {
-  formatRegionalPrice,
-  type RegionalPricePlan,
-} from "@/lib/pricing-data";
+import { plansRequestCurrency, type RegionalPricePlan } from "@/lib/pricing-data";
+import { findPublicPlan } from "@/lib/public-plans";
+import { formatPrice } from "@/utils/currency";
+import { usePlans } from "./usePlans";
 import { useRegionalPricing } from "./useRegionalPricing";
 
 type RegionalPriceProps = {
@@ -12,26 +12,54 @@ type RegionalPriceProps = {
   prefix?: string;
   /** Text rendered after the amount, e.g. "/month" */
   suffix?: string;
+  className?: string;
+  amountClassName?: string;
+  suffixClassName?: string;
 };
 
-/**
- * Client UI wrapper around `formatRegionalPrice` from `@/lib/pricing-data`.
- * Updates when the visitor/selected country changes.
- *
- * For non-React / server use, call formatRegionalPrice(plan, countryCode) directly.
- */
+/** Plan and extra-seat amounts for the visitor currency, loaded from the plans API. */
 export default function RegionalPrice({
   plan = "extraSeat",
   prefix,
   suffix,
+  className,
+  amountClassName,
+  suffixClassName,
 }: RegionalPriceProps) {
   const region = useRegionalPricing();
+  const { plans, status } = usePlans(plansRequestCurrency(region));
+  const apiPlan = plan === "extraSeat" ? null : findPublicPlan(plans, plan);
+  const apiAmount = !plans
+    ? null
+    : plan === "extraSeat"
+      ? plans.extraSeatPrice
+      : apiPlan
+        ? apiPlan.price
+        : null;
+  const currency = plans?.priceCurrency || region.currency;
+  const resolvedAmount = apiAmount;
+  const amount = resolvedAmount == null || resolvedAmount <= 0 ? null : formatPrice(resolvedAmount, currency);
 
-  return (
+  if (plan === "extraSeat" && !amount) return null;
+
+  const price = (
     <>
       {prefix}
-      {formatRegionalPrice(plan, region)}
-      {suffix}
+      <span className={amountClassName ?? "inline-block whitespace-nowrap tabular-nums"}>
+        {amount ?? (status === "error" ? "—" : "\u00a0")}
+      </span>
+      {suffix ? <span className={suffixClassName}>{suffix}</span> : null}
     </>
   );
+
+  if (!className) return price;
+  return <span className={className}>{price}</span>;
+}
+
+/** Highest annual discount percent returned by the plans API. */
+export function AnnualDiscountPercent() {
+  const region = useRegionalPricing();
+  const plans = usePlans(plansRequestCurrency(region)).plans;
+  const percent = plans?.annualDiscountPercent ?? 0;
+  return <>{percent > 0 ? `${percent}%` : "—"}</>;
 }

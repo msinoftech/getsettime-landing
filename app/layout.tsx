@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Roboto } from "next/font/google";
+import { Roboto, Geist  } from "next/font/google";
 import { BASE_URL, APP_NAME, contactInfo } from "@/lib/config";
+import PageJsonLd from "./component/PageJsonLd";
 import "./globals.css";
 import Navbar from "./component/Navbar";
 import Footer from "./component/Footer";
@@ -12,15 +13,21 @@ const roboto = Roboto({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+});
+
 export const metadata: Metadata = {
   title: "GetSetTime – Smart Scheduling App for Booking Automation",
   description: "Smart appointment automation for doctors, clinics, salons, and service professionals. Set up fast, reduce no-shows, and start scheduling automatically. Try GetSetTime - A Next-Gen Scheduling App and free demo available today.",
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
     googleBot: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -53,7 +60,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children, }: Readonly<{ children: React.ReactNode; }>) {
+export default function RootLayout({ children, }: Readonly<{ children: React.ReactNode; }>) { 
+
   return (
     <html lang="en">
       <head>
@@ -68,17 +76,18 @@ export default function RootLayout({ children, }: Readonly<{ children: React.Rea
           `}
         </Script>
 
-        <Script src="//code.jivosite.com/widget/43NbnJgLyO" strategy="lazyOnload"></Script>
+        {/* <Script src="//code.jivosite.com/widget/43NbnJgLyO" strategy="lazyOnload"></Script>         */}
+        <PageJsonLd />
       </head>
 
-      <body className={`${roboto.variable}`}>
+      <body className={`${roboto.variable} ${geist.variable}`}>
         {/* Google Tag Manager (noscript) fallback — first thing under body */}
         <noscript>
           <iframe src={`https://www.googletagmanager.com/ns.html?id=GTM-WBQPQS8H`} height={0} width={0} style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager"/>
         </noscript>
 
         <Navbar />
-        <main>
+        <main className="min-w-0 overflow-x-clip">
           {children}
         </main>
         <Footer />

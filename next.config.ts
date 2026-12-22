@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-
   // Redirects for old URLs
   async redirects() {
-    return [     
+    return [
       {
         source: "/solutions/doctor-appointment-scheduling-app",
         destination: "/solutions/doctor-appointment-scheduling-software",

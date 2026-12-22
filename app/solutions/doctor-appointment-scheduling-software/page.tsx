@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Script from "next/script";
-import Link from "next/link";
 import Card from "@/app/component/Card";
-import { APP_NAME, BASE_URL, contactInfo, REGISTER_GOOGLE_URL, REGISTER_URL  } from "@/lib/config";
+import { APP_NAME, BASE_URL, contactInfo, REGISTER_URL } from "@/lib/config";
+import SigngoogleButton from "@/app/component/ui/button/SigngoogleButton";
 import { FaqSection } from "@/app/component/FaqSection";
 import Heading from "@/app/component/Heading";
 import { CheckListItem } from "@/app/component/CheckList";
 import SolutionCtaSection from "@/app/component/SolutionCtaSection";
 import ScreenGate from "@/app/component/ScreenGate";
+import Button from "@/app/component/ui/button/Button";
+import DoctorsPreview from "./doctorsPreview";
 
 const pageUrl = `${BASE_URL}/solutions/doctor-appointment-scheduling-software`;
 
 export const metadata: Metadata = {
-  title: `Appointment Scheduling Software for Doctors`,
-  description: `GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.`,
+  title: `Doctor Appointment Scheduling Software | ${APP_NAME}`,
+  description: `Let patients book appointments online with GetSetTime. Manage doctor availability and clinic schedules with appointment software for medical practices.`,
   keywords: [ "doctor appointment booking app", "clinic appointment booking app", "online appointment booking", "calendar management system", " scheduling tool", "appointment management app"],
   alternates: {
     canonical: `${pageUrl}`,
   },
   openGraph: {
-    title: `Appointment Scheduling Software for Doctors`,
-    description: `GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.`,
+    title: `Doctor Appointment Scheduling Software | ${APP_NAME}`,
+    description: `Let patients book appointments online with GetSetTime. Manage doctor availability and clinic schedules with appointment software for medical practices.`,
     url: `${pageUrl}`,
     type: "website",
     siteName: `${APP_NAME}`,
@@ -31,15 +32,15 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Appointment Scheduling Software for Doctors`,
+        alt: `Doctor appointment booking app`,
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: `Appointment Scheduling Software for Doctors`,
-    description: `GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.`,
+    title: `Doctor Appointment Scheduling Software | ${APP_NAME}`,
+    description: `Let patients book appointments online with GetSetTime. Manage doctor availability and clinic schedules with appointment software for medical practices.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
@@ -138,203 +139,78 @@ export default function DoctorAppointmentSchedulingSoftware() {
     },
   ];
  
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-        "description": "GetSetTime is a smart appointment scheduling platform trusted by 5,000+ doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-        "slogan": "Precision Scheduling for Modern Care",
-        "foundingDate": "2025",
-        "numberOfEmployees": {
-          "@type": "QuantitativeValue",
-          "value": "10"
-        },
-        "areaServed": "Worldwide",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide",
-          },
-          {
-            "@type": "ContactPoint",
-            "contactType": "sales",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide"
-          }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/getsettime",
-          "https://x.com/getsettime",
-          "https://www.instagram.com/getsettime",
-          "https://www.youtube.com/@GetSetTime"
-        ]
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
-        "url": `${pageUrl}`,
-        "name": `Appointment Scheduling Software for Doctors`,
-        "description": "GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.",
-        "inLanguage": "en",
-        "isPartOf": {
-        "@type": "WebSite",
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": `${pageUrl}/#softwareapplication`,
-        "name": `${APP_NAME}`,
-        "alternateName": `${APP_NAME}`,
-        "url": `${pageUrl}`,
-        "inLanguage": "en",
-        "author": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },  
-        "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Appointment Scheduling Software",
-        "operatingSystem": "All — Web-based, no installation required",
-        "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-        "featureList": [
-          "Online appointment booking for clients",
-          "WhatsApp booking confirmations and reminders",
-          "Automated email reminders and follow-ups",
-          "Two-way Google Calendar sync",
-          "Microsoft Teams and Zoom integration",
-          "Slack and Gmail integration",
-          "Custom branding and booking page",
-          "Staff and multi-resource management",
-          "Buffer time and availability configuration",
-          "Payment processing",
-          "Advanced analytics and reporting",
-          "API access",
-          "Multi-location support",
-          "SSO integration",
-          "No-show reduction automation"
-        ],
-        "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "installUrl": `${REGISTER_URL}`,
-        "releaseNotes": `${BASE_URL}/blog`,
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BASE_URL}`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions",
-            "item": `${BASE_URL}/solutions`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Doctor Appointment Booking App",
-            "item": `${pageUrl}`,
-          },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}/#faq`,
-        "mainEntity": faqItems.map((item) => ({
-          "@type": "Question",
-          "name": item.title,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": item.content
-          }
-        }))
-      }
-    ],
-  };
-
   const DoctorAppointmentBookingAppPoints = [
     {
       title: "Personalised Dashboard",
       desc: "Where doctors can analyse, track, and control the routine tasks: set availability, check appointments, review no-shows, etc.",
+      iconWrap: "bg-violet-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <rect x="3" y="3" width="7" height="9" rx="1" />
+          <rect x="14" y="3" width="7" height="5" rx="1" />
+          <rect x="14" y="12" width="7" height="9" rx="1" />
+          <rect x="3" y="16" width="7" height="5" rx="1" />
+        </svg>
+      ),
     },
     {
       title: "Alerts and Reminders Management",
       desc: "Make your own rules when the system notifies you, and send a reminder to your clients via email or WhatsApp.",
+      iconWrap: "bg-emerald-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10 21a2 2 0 0 0 4 0" />
+        </svg>
+      ),
     },
     {
       title: "Real-time Calendar Sync",
       desc: "Once you set your availability and create events, your calendar automatically organises and updates itself to reflect upcoming bookings.",
+      iconWrap: "bg-sky-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M8 3v4M16 3v4M3 10h18" />
+        </svg>
+      ),
     },
     {
       title: "Cloud-Based Access",
       desc: "Easy-to-accessible. Anytime, anywhere, you can access it on your device",
+      iconWrap: "bg-amber-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <path d="M17.5 19a4.5 4.5 0 0 0 .5-9 7 7 0 0 0-13.5 2A4 4 0 0 0 6 19Z" />
+        </svg>
+      ),
     },
   ];
 
   return (
     <>  
-    {/* Add Structured Data for Doctor Appointment Scheduling App Page */}
-    <Script id="doctor-appointment-scheduling-software-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
-
     {/* HERO SECTION */}
-    <section className="relative overflow-hidden py-14 sm:py-20">
-      
+    <section className="relative overflow-hidden py-14 sm:py-20">      
       <div className="absolute inset-0 hidden sm:block">
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/3 -translate-y-1/2 w-80 h-80 bg-indigo-600/30 rounded-full blur-3xl" />
       </div>
-
       <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap-6">
+        <div className="grid grid-cols-1 items-center xl:grid-cols-2 gap-10">
           {/* Left column - Content */}
           <div className="space-y-6">
             <Heading
-              badge="Built for Doctors &amp; Clinics"
-              title="The Automated Doctor Appointment Scheduling System"
-              highlightText="That Works While You Treat Patients"
+              badge="Doctors &amp; Clinics"
+              title="Appointment Scheduling Software for"
+              highlightText="Doctors and Clinics"
               description="Stop managing bookings over phone calls. GetSetTime lets patients book online, sends automatic reminders, and keeps your day organised — no tech skills needed."
               headingTag="h1"
-              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
+              titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
             />
             
             <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
-              <Link href={`${REGISTER_GOOGLE_URL}`} target="_blank" aria-label="Sign up with Google" className="bg-indigo-600 text-white text-sm px-4 py-3 rounded-xl flex items-center justify-center gap-3">
-              <svg viewBox="0 0 48 48" className="w-5 h-5 sm:w-6 sm:h-6 inline-block rounded-sm bg-white p-1">
-                    <g>
-                        <path fill="#4285F4" d="M43.6 20.5H42V20.4H24v7.2h11.2C33.9 32.1 29.4 35 24 35c-6.1 0-11-4.9-11-11s4.9-11 11-11c2.6 0 5 .9 6.9 2.5l5.8-5.8C33.5 7.1 28.9 5 24 5 12.9 5 4 13.9 4 25s8.9 20 20 20c11 0 20-8.9 20-20 0-1.3-.1-2.7-.4-4z"/>
-                        <path fill="#34A853" d="M6.3 14.1l5.9 4.3C14.2 15.1 18.7 12 24 12c2.6 0 5 .9 6.9 2.5l5.8-5.8C33.5 7.1 28.9 5 24 5c-7.1 0-13.1 4.1-16.1 10.1z"/>
-                        <path fill="#FBBC05" d="M24 44c5.3 0 10.1-1.8 13.8-4.9l-6.4-5.2C29.5 35.7 26.9 36.7 24 36.7c-5.4 0-9.9-3.6-11.5-8.5l-6.1 4.7C7 39.1 14.9 44 24 44z"/>
-                        <path fill="#EA4335" d="M43.6 20.5H42V20.4H24v7.2h11.2c-1.1 3.1-3.6 5.7-6.6 7.1l6.4 5.2C39.9 37.1 44 31.9 44 25c0-1.3-.1-2.7-.4-4z"/>
-                    </g>
-                    </svg>
-                Sign up with Google
-              </Link>
-              <Link href={`${REGISTER_URL}`} aria-label="Contact Us - Doctor Appointment Scheduling Software" className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm text-white drop-shadow-lg transition">Get Started for Free</Link>
+              <SigngoogleButton signupSource="doctor-appointment-scheduling-software" />
+              <Button buttonLink={`${REGISTER_URL}`} buttonText="Get Started for Free" ariaLabel="Get Started for Free" source="doctor-appointment-scheduling-software" tone="dark" />
             </div>
 
             <ScreenGate minWidth={768}>
@@ -347,11 +223,10 @@ export default function DoctorAppointmentSchedulingSoftware() {
                           </svg>
                       </span>
                       <div>
-                          <div className="text-lg font-bold text-neutral-900">10,000+</div>
-                          <div className="text-xs font-semibold text-neutral-800">Appointments</div>
+                          <div className="text-sm font-bold text-neutral-900">24/7 Online Booking</div>
                       </div>
                   </div>
-                  <div className="text-xs text-neutral-500">Booked across clinics using GetSetTime</div>
+                  <div className="text-sm text-neutral-500">Patients book a slot without calling the clinic</div>
               </div>
 
               <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -362,152 +237,32 @@ export default function DoctorAppointmentSchedulingSoftware() {
                           </svg>
                       </span>
                       <div>
-                          <div className="text-lg font-bold text-neutral-900">3 hrs</div>
-                          <div className="text-xs font-semibold text-neutral-800">Time Saved</div>
+                          <div className="text-sm font-bold text-neutral-900">3 hrs Time Saved</div>
                       </div>
                   </div>
-                  <div className="text-xs text-neutral-500">Daily admin time back for your team</div>
+                  <div className="text-sm text-neutral-500">Daily admin time back for your team</div>
               </div>
 
               <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
                   <div className="flex items-center gap-2">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                           <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.364 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.364-1.118L2.98 9.11c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0" />
                           </svg>
                       </span>
                       <div>
-                          <div className="text-lg font-bold text-neutral-900">4.8 ★</div>
-                          <div className="text-xs font-semibold text-neutral-800">Patient Rating</div>
+                          <div className="text-sm font-bold text-neutral-900">60% Fewer no-shows</div>                          
                       </div>
                   </div>
-                  <div className="text-xs text-neutral-500">Average feedback from patients</div>
+                  <div className="text-sm text-neutral-500">Reminders go out before every patient visit</div>
               </div>
             </div>
             </ScreenGate>
-
           </div>
 
           {/* Right column - Interactive Demo */}
           <div className="relative">
-            <div className="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-white drop-shadow-xl animate-fade-in-scale">
-              <ScreenGate minWidth={768}>
-              {/* Window chrome */}
-              <div className="relative z-10 flex items-center justify-between border-b border-neutral-200 px-3 py-4">
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="relative">
-                    <div className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500 sm:h-3 sm:w-3" />
-                    <div className="absolute inset-0 h-2.5 w-2.5 animate-ping rounded-full bg-red-400 sm:h-3 sm:w-3" />
-                  </div>
-                  <div className="h-2.5 w-2.5 rounded-full bg-yellow-400 sm:h-3 sm:w-3" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-green-600 sm:h-3 sm:w-3" />
-                </div>
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-600 sm:h-2 sm:w-2" />
-                  <span className="text-[10px] font-medium text-neutral-700 sm:text-xs">LIVE</span>
-                </div>
-              </div>
-              </ScreenGate>
-
-              <div className="bg-gradient-to-br from-white via-indigo-50/30 to-white p-3">
-                {/* Doctor header */}
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-base font-bold text-white drop-shadow-md drop-shadow-indigo-500/20">
-                    MJ
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-lg font-bold text-neutral-900">Dr. Michael Johnson</div>
-                    <div className="truncate text-xs text-neutral-500">Today&apos;s appointments · General Clinic</div>
-                  </div>
-                  <div className="hidden items-center gap-2 text-xs font-medium text-neutral-500 sm:flex">
-                    <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" />Open</span>
-                    <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-400" />Booked</span>
-                    <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />Pending</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-4 gap-2.5">
-                  {[
-                    { time: "09:30 AM", status: "Booked" },
-                    { time: "10:00 AM", status: "Booked" },
-                    { time: "10:30 AM", status: "Selected" },
-                    { time: "11:00 AM", status: "Available" },
-                    { time: "11:30 AM", status: "Available" },
-                    { time: "12:00 PM", status: "Pending" },
-                    { time: "12:30 PM", status: "Available" },
-                    { time: "01:00 PM", status: "Available" },
-                    { time: "04:00 PM", status: "Available" },
-                    { time: "04:30 PM", status: "Booked" },
-                    { time: "05:00 PM", status: "Available" },
-                    { time: "05:30 PM", status: "Available" },
-                  ].map((slot) => (
-                    <div
-                      key={slot.time}
-                      className={`rounded-lg border px-2 py-2 text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md ${
-                        slot.status === "Booked"
-                          ? "border-red-200 bg-red-50 text-red-500 line-through decoration-red-300"
-                          : slot.status === "Selected"
-                          ? "border-indigo-600 bg-indigo-600 text-white drop-shadow-md drop-shadow-indigo-500/25"
-                          : slot.status === "Pending"
-                          ? "border-amber-200 bg-amber-50 text-amber-700"
-                          : "border-emerald-200 bg-emerald-50 text-emerald-700"
-                      }`}
-                    >
-                      <div className="text-xs font-bold">{slot.time}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  
-                  <div className="rounded-xl border border-indigo-400/30 bg-indigo-600 p-4 text-white drop-shadow-sm sm:border-neutral-100 sm:bg-white sm:text-neutral-900">
-                    <div className="mb-3 flex items-center justify-between gap-2">
-                      <div className="text-xs font-semibold uppercase tracking-wide text-indigo-100 sm:text-neutral-500">Next patient</div>
-                      <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                        Confirmed
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20 text-sm font-bold text-white sm:bg-gradient-to-br sm:from-indigo-100 sm:to-violet-100 sm:text-indigo-700">CM</div>
-                      <div className="min-w-0">
-                        <div className="truncate font-bold text-white sm:text-neutral-900">Christopher Moore</div>
-                        <div className="truncate text-xs text-indigo-100 sm:text-neutral-500">Today · 10:30 AM · Follow-up visit</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <ScreenGate minWidth={640}>
-                  <div className="relative overflow-hidden rounded-xl bg-neutral-900 p-4 text-white drop-shadow-md">
-                    <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-indigo-500/20" />
-                    <div className="relative">
-                      <div className="text-xs font-medium text-neutral-400">Today at a glance</div>
-                      <div className="mt-2 flex items-end gap-2">
-                        <div className="text-3xl font-black">86%</div>
-                        <div className="pb-1 text-xs text-neutral-400">slot utilisation</div>
-                      </div>
-                      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-neutral-700">
-                        <div className="h-full w-[86%] rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500" />
-                      </div>
-                      <div className="mt-3 flex items-center justify-between text-xs text-neutral-400">
-                        <span>9 booked</span>
-                        <span>3 open</span>
-                      </div>
-                    </div>
-                  </div>
-                  </ScreenGate>
-
-                </div>
-
-                <div className="mt-5 flex items-center gap-3 rounded-xl border border-indigo-100 bg-indigo-50 px-4 py-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                  </span>
-                  <div className="text-sm font-medium text-indigo-700">
-                    WhatsApp reminders sent to <span className="font-bold">8 patients</span> for tomorrow&apos;s appointments.
-                  </div>
-                </div>
-              </div>
-            </div>
+            <DoctorsPreview />
           </div>
         </div>
       </div>
@@ -532,26 +287,24 @@ export default function DoctorAppointmentSchedulingSoftware() {
     </section>
 
     {/* Solution Section */}
-    <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-indigo-50/40 to-white overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] hidden sm:block h-[500px] bg-indigo-200/30 blur-3xl rounded-full" />
-      
-      <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid gap-8 grid-cols-1 lg:grid-cols-2 items-center relative">
+    <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-indigo-50/40 to-white overflow-hidden">      
+      <div className="mx-auto container px-4 sm:px-6 lg:px-8">        
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
           {/* LEFT */}
           <div className="space-y-3">
             <Heading
               badge="The Solution"
-              title="A Tailored Scheduling Software for Solo Practitioners to"
-              highlightText="Handle Routine Tasks Effortlessly"
+              title="A Tailored Scheduling Software for Solo Practitioners to Handle Routine Tasks Effortlessly"
               description="One centralised system where doctors can track real-time performance and set repetitive tasks for automation."
             />
-            <div className="space-y-3">
-              {DoctorAppointmentBookingAppPoints.map((point, i) => (
-                <div key={i} className="group flex gap-2 sm:gap-4 p-4 rounded-xl bg-white drop-shadow-sm transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-xl">
-                  <div className="flex h-9 w-9 min-w-9 min-h-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white drop-shadow-lg drop-shadow-indigo-500/25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg></div>
-                  <div>
-                    <div className="font-medium text-neutral-900">{point.title}</div>
+            <div className="space-y-3.5">
+              {DoctorAppointmentBookingAppPoints.map((point) => (
+                <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
+                    {point.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
                     <p>{point.desc}</p>
                   </div>
                 </div>
@@ -575,14 +328,14 @@ export default function DoctorAppointmentSchedulingSoftware() {
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-600 sm:h-2 sm:w-2" />
-                  <span className="text-[10px] font-medium text-neutral-700 sm:text-xs">LIVE</span>
+                  <span className="text-xs font-medium text-neutral-700 sm:text-sm">LIVE</span>
                 </div>
               </div>
               </ScreenGate>
 
               <div className="bg-gradient-to-br from-white via-indigo-50/30 to-white p-3">
                 {/* Doctor header */}
-                <div className="flex items-center gap-4 rounded-xl border border-neutral-100 bg-white p-4 drop-shadow-sm">
+                <div className="flex items-center gap-4">
                   <div className="relative shrink-0">
                     <div className="absolute inset-0 rounded-full bg-indigo-300/40 blur-md" />
                     <Image
@@ -591,24 +344,25 @@ export default function DoctorAppointmentSchedulingSoftware() {
                       className="relative h-16 w-16 rounded-full border-4 border-white object-cover drop-shadow-md"
                       width={64}
                       height={64}
-                      priority
+                      priority={true}
+                      sizes="(max-width: 768px) 100vw, 50vw"
                     />
                     <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-emerald-500">
                       <svg className="h-2.5 w-2.5 text-white" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-500">Clinic Dashboard</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-500">Clinic Dashboard</span>
                     <div className="truncate text-lg font-bold text-neutral-900">Dr. Emma Williams</div>
-                    <div className="truncate text-xs text-neutral-500">MBBS, MD • 10+ years experience</div>
+                    <div className="truncate text-sm text-neutral-500">MBBS, MD • 10+ years experience</div>
                   </div>
 
-                  <div className="hidden sm:flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-3 py-2 drop-shadow-sm">
+                  <div className="hidden xl:flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-3 py-2 drop-shadow-sm">
                     <div className="flex h-8 w-8 items-center justify-center rounded-2xl bg-emerald-50 text-lg">
                       ✅
                     </div>
                     <div>
-                      <div className="text-xs text-slate-500">Today’s bookings</div>
+                      <div className="text-sm text-slate-500">Today’s bookings</div>
                       <div className="text-md font-semibold text-slate-900">18 Confirmed</div>
                     </div>
                   </div>
@@ -620,12 +374,12 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 p-4 text-white drop-shadow-md drop-shadow-indigo-500/20">
                       <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/10" />
                       <div className="relative">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-white/80">
+                        <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-white/80">
                           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           Next appointment
                         </div>
                         <div className="mt-1.5 text-base font-bold">Lucas Garcia • 10:30 AM</div>
-                        <div className="text-xs text-white/80">Routine consultation • Room 2</div>
+                        <div className="text-sm text-white/80">Routine consultation • Room 2</div>
                       </div>
                     </div>
                     <ScreenGate minWidth={768}>
@@ -636,7 +390,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                             <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.36 4.18a1 1 0 00.95.69h4.4c.97 0 1.37 1.24.59 1.81l-3.56 2.59a1 1 0 00-.36 1.12l1.36 4.18c.3.92-.76 1.69-1.54 1.12l-3.56-2.59a1 1 0 00-1.18 0l-3.56 2.59c-.78.57-1.84-.2-1.54-1.12l1.36-4.18a1 1 0 00-.36-1.12L1.4 9.61c-.78-.57-.38-1.81.59-1.81h4.4a1 1 0 00.95-.69z" /></svg>
                           </span>
-                          <div className="text-neutral-500">Patient rating</div>
+                          <div className="font-medium text-neutral-500">Patient rating</div>
                         </div>
                         <div className="mt-1.5 text-xl font-bold text-neutral-900">4.9<span className="text-sm font-medium text-neutral-400">/5</span></div>
                       </div>
@@ -645,7 +399,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                             <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
                           </span>
-                          <div className="text-neutral-500">Reminders sent</div>
+                          <div className="font-medium text-neutral-500">Reminders sent</div>
                         </div>
                         <div className="mt-1.5 text-xl font-bold text-neutral-900">126<span className="text-sm font-medium text-neutral-400"> / wk</span></div>
                       </div>
@@ -655,8 +409,8 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     {/* Weekly bookings mini chart */}
                     <div className="rounded-xl hidden md:block border border-neutral-100 bg-white p-4 drop-shadow-sm">
                       <div className="flex items-center justify-between">
-                        <div className="text-xs font-semibold text-neutral-700">This week&apos;s bookings</div>
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                        <div className="text-sm font-semibold text-neutral-700">This week&apos;s bookings</div>
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-700">
                           <svg className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>
                           18%
                         </span>
@@ -674,7 +428,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                         ].map((bar, i) => (
                           <div key={i} className="flex flex-1 flex-col items-center gap-1">
                             <div className={`w-full rounded-md ${bar.h} ${bar.active ? "bg-indigo-600" : "bg-indigo-200"}`} />
-                            <span className="text-[9px] font-medium text-neutral-400">{bar.day}</span>
+                            <span className="text-xs font-medium text-neutral-400">{bar.day}</span>
                           </div>
                         ))}
                       </div>
@@ -685,10 +439,10 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     <div className="flex items-center justify-between gap-4">
                       <div>
                         <div className="font-bold text-neutral-900">Availability</div>
-                        <div className="text-neutral-500">Manage time slots beautifully in real time</div>
+                        <div className="text-xs text-neutral-500">Manage time slots beautifully in real time</div>
                       </div>
                     </div>
-                    <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-5 lg:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-3">
                       {[
                         { label: "09:00 AM", status: "available" },
                         { label: "09:30 AM", status: "available" },
@@ -700,7 +454,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                         { label: "04:00 PM", status: "available" },
                         { label: "04:30 PM", status: "available" },
                       ].map((slot) => (
-                        <div key={slot.label} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md ${
+                        <div key={slot.label} className={`rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md ${
                             slot.status === "available"
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                               : slot.status === "booked"
@@ -716,7 +470,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/80 via-white to-indigo-50/30 p-4">
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-emerald-400/15 blur-2xl" aria-hidden />
                       <div className="relative flex gap-3 items-start flex-row flex-wrap justify-between">
-                        <div className="flex items-start gap-3">
+                        <div className="flex flex-wrap items-start gap-3">
                           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white drop-shadow-sm">
                             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -724,7 +478,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                           </span>
                           <div className="min-w-0">
                             <div className="text-xs font-medium text-neutral-500">Booking link status</div>
-                            <div className="font-bold text-neutral-900">Shared across WhatsApp & website</div>
+                            <div className="font-bold text-sm text-neutral-900">Shared across WhatsApp & website</div>
                           </div>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
@@ -745,16 +499,11 @@ export default function DoctorAppointmentSchedulingSoftware() {
     </section>
     
     {/* FEATURES SECTION */}
-    <section className="relative pb-14 sm:py-20 sm:bg-gradient-to-br from-slate-50 via-white to-indigo-50 overflow-hidden">
-      
-      <div className="absolute top-0 left-0 w-72 h-72 hidden sm:block bg-indigo-300/30 blur-3xl rounded-full"></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 hidden sm:block bg-purple-300/30 blur-3xl rounded-full"></div>
-      
+    <section className="relative pb-14 sm:py-20 sm:bg-gradient-to-br from-slate-50 via-white to-indigo-50 overflow-hidden">    
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
         <Heading
           badge="Features"
-          title="Everything a Doctor Needs —"
-          highlightText="Nothing You Don’t"
+          title="Everything a Doctor Needs — Nothing You Don’t"
           description="Every feature is designed to simplify your workflow and improve patient experience."
           wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"
         />
@@ -768,24 +517,18 @@ export default function DoctorAppointmentSchedulingSoftware() {
     </section>
 
     {/* SPEED UP YOUR PRACTICE SECTION */}
-    <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">
-      <div className="absolute inset-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.24),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.18),transparent_35%)]" />
-      <div className="absolute -left-16 top-20 h-48 w-48 hidden sm:block rounded-full bg-emrald-400/25 blur-3xl" />
-      <div className="absolute -right-14 bottom-16 h-56 w-56 hidden sm:block rounded-full bg-indigo-500/25 blur-3xl" />
-      <div className="absolute left-1/2 top-0 h-24 w-[60%] -translate-x-1/2 hidden sm:block rounded-b-[48px] bg-white/35 blur-2xl" />
-      
+    <section className="relative overflow-hidden py-14 sm:py-20 bg-indigo-50">     
       <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-2 items-start">
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
           {/* Left */}
           <div className="space-y-4">
             <Heading 
               badge="Speed Up Your Practice" 
-              title="Grow Faster with" 
-              highlightText="GetSetTime"
+              title="Grow Faster with GetSetTime"
               description="A smooth booking engine eliminates the risk of missed appointments, and reminder automation reduces no-shows. Booking software also helps doctors attract new patients, retain follow-up cases, and run predictable clinic days." 
             />
 
-            <div className="space-y-3">
+            <div className="relative">
               {[
                 "Delayed patient responses reduce trust before the visit.",
                 "Uneven slot allocation causes long waits and idle hours.",
@@ -809,24 +552,24 @@ export default function DoctorAppointmentSchedulingSoftware() {
                   "Mental Wellness",
                   "Physiotherapy",
                 ].map((tag) => (
-                  <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-xs text-neutral-700 drop-shadow-sm">
+                  <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-sm text-neutral-700 drop-shadow-sm">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg> {tag}
                   </span>
                 ))}
               </div>
-
               <div className="mt-4">
-                <Link href={`${REGISTER_URL}`} target="_blank" aria-label="Start your clinic setup - Doctor Appointment Scheduling Software" className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-3 text-white drop-shadow-md transition hover:bg-indigo-700">Sign Up for Free</Link>
+                <Button buttonLink={`${REGISTER_URL}`} buttonText="Sign Up for Free" ariaLabel="Sign Up for Free" source="doctor-appointment-scheduling-software" tone="primary" />
               </div>
             </div>
           </div>
-
+          
+          <ScreenGate minWidth={640}>
           {/* Right */}
           <div className="relative rounded-xl border border-white/70 bg-white/90 p-4 drop-shadow-2xl backdrop-blur">
-            <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">
-              <div className="relative overflow-hidden hidden sm:block rounded-2xl border border-neutral-200 bg-white p-3 drop-shadow-sm">
-                <div className="flex items-center gap-2 font-semibold text-neutral-700">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
+            <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">            
+              <div className="relative overflow-hidden drop-shadow-sm">
+                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-700">
+                  <span className="flex text-indigo-600">
                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -836,12 +579,10 @@ export default function DoctorAppointmentSchedulingSoftware() {
                 <div className="mt-3 relative">
                   <div className="grid grid-cols-4 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                     {[
-                      "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM",
-                      "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
-                      "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
+                      "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM"
                     ].map((time) => (
                       <button key={time} type="button"
-                        className={`rounded-xl border px-2 py-2 text-xs xl:text-sm font-medium transition-all duration-200 ${
+                        className={`rounded-xl border px-2 py-2 text-xs font-medium transition-all duration-200 ${
                           time === "10:00 AM"
                             ? "border-indigo-500 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white drop-shadow-md drop-shadow-indigo-300/60"
                             : "border-neutral-200 bg-white text-neutral-700 hover:border-indigo-200 hover:bg-indigo-50"
@@ -852,129 +593,122 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     ))}
                   </div>
                 </div>
-              </div>
-              <ScreenGate minWidth={640}>
+              </div>              
               <div className="relative overflow-hidden rounded-2xl border border-neutral-200">
                 <Image
                   src="/doctor-realty.webp"
                   alt="Medical appointment schedule interface"
                   width={700}
                   height={700}
+                  priority={true}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-xs uppercase tracking-widest text-white">
                   Smart slots
                 </div>
+              </div>              
+            </div>            
+            <div>
+              <div className="sm:mt-4 flex flex-wrap items-center justify-between">
+                <div className="text-sm font-semibold text-neutral-900">Clinic Operations Board</div>
+                <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">Overview</span>
               </div>
-              </ScreenGate>
-            </div>
-            <div className="sm:mt-4 flex flex-wrap items-center justify-between">
-              <div className="font-semibold text-neutral-900">Clinic Operations Board</div>
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">Live Overview</span>
-            </div>
-            <div className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2">
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
-                <div className="font-semibold text-indigo-500">General Consultation</div>
-                <div className="mt-1 text-indigo-900">12 Slots · 9 Booked</div>
+              <div className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2">
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
+                  <div className="font-semibold text-indigo-500">General Consultation</div>
+                  <div className="mt-1 text-xs text-indigo-900">12 Slots · 9 Booked</div>
+                </div>
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
+                  <div className="font-semibold text-indigo-500">Follow-Up Cases</div>
+                  <div className="mt-1 text-xs text-indigo-900">8 Slots · 6 Booked</div>
+                </div>
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
+                  <div className="font-semibold text-indigo-500">Reminder Completion</div>
+                  <div className="mt-1 text-xs text-indigo-900">94% Delivered</div>
+                </div>
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
+                  <div className="font-semibold text-indigo-500">Average Wait Time</div>
+                  <div className="mt-1 text-xs text-indigo-900">11 minutes</div>
+                </div>
               </div>
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
-                <div className="font-semibold text-indigo-500">Follow-Up Cases</div>
-                <div className="mt-1 text-indigo-900">8 Slots · 6 Booked</div>
-              </div>
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
-                <div className="font-semibold text-indigo-500">Reminder Completion</div>
-                <div className="mt-1 text-indigo-900">94% Delivered</div>
-              </div>
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
-                <div className="font-semibold text-indigo-500">Average Wait Time</div>
-                <div className="mt-1 text-indigo-900">11 minutes</div>
-              </div>
-            </div>
+            </div>          
           </div>
+          </ScreenGate>
         </div>
       </div>
     </section>
 
     {/* DOCTOR BUSINESS GROWTH SECTION */}
-    <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50/40 overflow-hidden"> 
-      <div className="absolute -left-10 top-10 h-52 w-52 hidden sm:block rounded-full bg-indigo-200/30 blur-3xl" />
-      <div className="absolute -right-10 bottom-10 h-56 w-56 hidden sm:block rounded-full bg-emerald-200/30 blur-3xl" />
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-        {/* left: Content */}
-        <div className="space-y-3">
-          <Heading
-            badge="Grow Your Practice"
-            title="Doctors grow their own business faster with GetSetTime"
-            description="Turn your booking link into a reliable growth engine. GetSetTime helps doctors attract new patients, retain follow-up cases, and run predictable clinic days without increasing front-desk stress."
-          />
+    <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50/40 overflow-hidden">       
+      <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+          {/* left: Content */}
           <div className="space-y-3">
-            {[
-              "Reach more patients through shareable booking links on Google and WhatsApp",
-              "Convert first-time visitors with instant confirmations and clean booking flow",
-              "Improve repeat visits with automated reminders and follow-up nudges",
-              "Track clinic growth with clear appointment and utilisation insights",
-            ].map((point, index) => (
-              <CheckListItem key={point} text={point} />
-            ))}
-          </div>
-        </div>
-        <ScreenGate minWidth={768}>
-        {/* right: Image */}
-        <div className="relative">
-          <div className="rounded-xl border border-white bg-white p-3 drop-shadow-xl">
-            <Image
-              src="/grow-doctor-2.webp"
-              alt="Doctor reviewing clinic growth on portal dashboard"
-              width={600}
-              height={500}
-              className="w-full rounded-xl object-cover"
+            <Heading
+              badge="Grow Your Practice"
+              title="Doctors grow their own business faster with GetSetTime"
+              description="Turn your booking link into a reliable growth engine. GetSetTime helps doctors attract new patients, retain follow-up cases, and run predictable clinic days without increasing front-desk stress."
             />
+            <div className="relative">
+              {[
+                "Reach more patients through shareable booking links on Google and WhatsApp",
+                "Convert first-time visitors with instant confirmations and clean booking flow",
+                "Improve repeat visits with automated reminders and follow-up nudges",
+                "Track clinic growth with clear appointment and utilisation insights",
+              ].map((point, index) => (
+                <CheckListItem key={point} text={point} />
+              ))}
+            </div>
           </div>
-          <div className="absolute -bottom-4 right-4 hidden lg:block rounded-xl border border-emerald-100 bg-white px-4 py-3 drop-shadow-lg space-y-2 animate-float">
-            <div className="text-sm uppercase text-neutral-500">Monthly growth</div>
-            <div className="text-lg font-bold"><span className="text-emerald-600 text-3xl">+38%</span> appointments</div>
-          </div>
-        </div>
-        </ScreenGate>
-      </div>
-      
+
+          <ScreenGate minWidth={768}>
+            {/* right: Image */}
+            <div className="relative">
+              <div className="relative">
+                <Image
+                  src="/grow-doctor-business.webp"
+                  alt="Doctor reviewing clinic growth on portal dashboard"
+                  width={600}
+                  height={500}
+                  priority={true}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="w-full rounded-xl object-cover"
+                />
+              </div>          
+            </div>
+          </ScreenGate>
+        </div> 
+      </div>     
     </section>
 
     {/* FREQUENTLY ASKED QUESTIONS SECTION */}
-    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-12 sm:py-20">
-        
-        <div className="absolute inset-0 pointer-events-none hidden sm:block">
-          <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-          <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-          <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-        </div>
+    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-12 sm:py-20">              
+        <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+            {/* left: Title */}
+            <div className="space-y-3">
+              <Heading
+                badge="Frequently Asked Questions"
+                title="Questions Doctors Ask Before Getting Started"
+                description="GetSetTime answers the most common questions doctors have before switching to a smarter appointment scheduling system."
+              />
+              <ScreenGate minWidth={768}>
+              <div className="grid gap-4 sm:grid-cols-2 mt-6 grid">
+                <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
 
-        <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
-          {/* left: Title */}
-          <div className="space-y-3">
-            <Heading
-              badge="Frequently Asked Questions"
-              title="Questions Doctors Ask Before Getting Started"
-              description="GetSetTime answers the most common questions doctors have before switching to a smarter appointment scheduling system."
-            />
-            <ScreenGate minWidth={768}>
-            <div className="grid gap-4 sm:grid-cols-2 mt-6 grid">
-              <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-
-              <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-7 w-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-              
-              <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-              
-              <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-7 w-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                
+                <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                
+                <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+              </div>
+              </ScreenGate>
             </div>
-            </ScreenGate>
-
-          </div>
-
-          {/* right: FAQ Section */}
-          <div>
-            <FaqSection items={faqItems} />
+            {/* right: FAQ Section */}
+            <div>
+              <FaqSection items={faqItems} />
+            </div>
           </div>
         </div>
     </section>
@@ -982,7 +716,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
     {/* Call-to-Action Section */}
     <SolutionCtaSection
       badge="Built for Clinics & Healthcare"
-      businessType="Clinic / Healthcare"
+      businessType="Doctor"
     />
     </>
   );

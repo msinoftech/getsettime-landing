@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { APP_NAME, BASE_URL, contactInfo, LOGIN_URL } from "@/lib/config";
+import { APP_NAME, BASE_URL, LOGIN_URL } from "@/lib/config";
 import { blogPosts, getBlogBySlug, getRelatedPosts, getPrevNextPosts, getPostCategories } from "@/lib/blog-data";
 import { BlogSidebar } from "@/app/component/BlogSidebar";
 import { FaqSection } from "@/app/component/FaqSection";
 import { PostViews } from "@/app/component/PostViews";
-import Heading from "@/app/component/Heading";
+import CallToAction from "@/app/component/CallToAction";
 
 interface BlogDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -33,7 +32,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   }
 
   return {
-    title: `${post.metaTitle} | Blog | ${APP_NAME}`,
+    title: `${post.metaTitle}`,
     description: post.metaDescription,
     keywords: post.keywords,
     authors: [{ name: post.author.name }],
@@ -41,7 +40,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
       canonical: `${BASE_URL}/blog/${post.slug}`,
     },
     openGraph: {
-      title: `${post.metaTitle} | Blog | ${APP_NAME}`,
+      title: `${post.metaTitle}`,
       description: post.metaDescription,
       url: `${BASE_URL}/blog/${post.slug}`,
       type: "article",
@@ -63,7 +62,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
       card: "summary_large_image",
       site: `${BASE_URL}`,
       creator: `${APP_NAME}`,
-      title: `${post.metaTitle} | Blog | ${APP_NAME}`,
+      title: `${post.metaTitle}`,
       description: post.metaDescription,
       images: `${BASE_URL}/${post.coverImage}`,
     },
@@ -85,109 +84,12 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     content: faq.answer,
   }));
 
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        "@id": `${BASE_URL}/blog/${post.slug}/#BlogPosting`,
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": `${BASE_URL}/blog/${post.slug}/#BlogPage`
-        },
-        "title": `${post.title} | Blog | ${APP_NAME}`,
-        "description": `${post.excerpt}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}/${post.coverImage}`,
-          "width": 1200,
-          "height": 630
-        },
-        "datePublished": `${post.publishedAt}`,
-        "author": {
-          "@type": "Person",
-          "name": `${post.author.name}`,
-          "jobTitle": `${post.author.role}`,
-          "image": `${BASE_URL}/${post.author.avatar}`
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": `${APP_NAME}`,
-          "logo": {
-            "@type": "ImageObject",
-            "url": `${BASE_URL}${contactInfo.logo}`
-          }
-        },
-        "articleSection": `${post.category}`,
-        "keywords": `${post.keywords}`,
-        "wordCount": `${post.content.split(/\s+/).length}`,
-        "inLanguage": "en"
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${BASE_URL}/blog/${post.slug}/#BlogPage`,
-        "url": `${BASE_URL}/blog/${post.slug}`,
-        "name": `${post.title} | Blog | ${APP_NAME}`,
-        "isPartOf": {
-          "@id": `${BASE_URL}/blog/#WebPage`  
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}/${post.coverImage}`
-        },
-        "datePublished": `${post.publishedAt}`,
-        "dateModified": `${post.publishedAt}`,
-        "description": `${post.excerpt}`
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BASE_URL}`
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": `${BASE_URL}/blog`
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": post.title,
-            "item": `${BASE_URL}/blog/${post.slug}`
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${BASE_URL}/blog/${post.slug}/#FAQPage`,
-        "mainEntity": [
-          ...faqItems.map((faq, i) => ({
-            "@type": "Question",
-            "name": `${faq.title}`,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": `${faq.content}`
-            }
-          })),
-        ]
-      }
-    ]
-  };
-
   return (
     <>
-      {/* Structured Data */}
-      <Script id="blog-detail-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null,  2) }} />
-
       <section className="relative overflow-hidden pt-10">
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
           {/* Title */}
-          <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">{post.title}</h1>
+          <h1 className="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize">{post.title}</h1>
           {/* Author + meta */}
           <div className="mt-4 flex flex-wrap items-center border-y border-black/8 py-4 gap-x-5 gap-y-3 text-sm">
             <div className="flex items-center gap-1">
@@ -217,17 +119,15 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       {/* Main Content */}
       <section className="relative py-12 lg:py-16">
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <article className="lg:col-span-8">
-              
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <article className="min-w-0 lg:col-span-8">              
               <div className="relative space-y-4">
                 {/* Cover image */}
                 <div className="relative">
                   <div className="relative overflow-hidden rounded-2xl">
-                    <Image src={`/${post.coverImage}`} alt={post.title} width={1000} height={500} className="aspect-[16/9] w-full object-cover" priority />
+                    <Image src={`/${post.coverImage}`} alt={post.title} width={1000} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-auto w-full object-cover" />
                   </div>
                 </div>
-
                 <div className="blog-content space-y-4" dangerouslySetInnerHTML={{ __html: post.content }} />
               </div>
 
@@ -241,7 +141,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     </div>
                     <div className="flex-1">
                       <div className="text-xs font-medium text-neutral-500 uppercase tracking-wider mb-1">Previous</div>
-                      <p className="font-semibold text-neutral-900 group-hover:text-indigo-600">{prevPost.title}</p>
+                      <h2 className="font-semibold text-neutral-900 group-hover:text-indigo-600">{prevPost.title}</h2>
                     </div>
                   </Link>
                 ) : (
@@ -252,7 +152,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <div className="text-xs font-medium text-neutral-500 uppercase tracking-wider">Back to</div>
+                      <div className="text-sm font-medium text-neutral-500 uppercase tracking-wider">Back to</div>
                       <p className="font-semibold text-neutral-900 group-hover:text-indigo-600">All Articles</p>
                     </div>
                   </Link>
@@ -262,7 +162,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   <Link href={`/blog/${nextPost.slug}`} aria-label="Next Post - Blog" className="group flex items-center gap-4 p-5 bg-gradient-to-r from-indigo-600 to-blue-500 rounded-2xl drop-shadow-md hover:drop-shadow-xl transition-all duration-300 hover:-translate-y-1 text-white">
                     <div className="flex-1 text-right">
                       <div className="text-xs font-medium text-white/70 uppercase tracking-wider">Next</div>
-                      <p className="font-semibold text-white">{nextPost.title}</p>
+                      <h2 className="font-semibold text-white">{nextPost.title}</h2>
                     </div>
                     <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
                       <svg className="w-5 h-5 text-white group-hover:translate-x-0.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -273,7 +173,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 ) : (
                   <Link href="/blog" aria-label="More Posts - Blog" className="group flex items-center gap-4 p-5 bg-gradient-to-r from-indigo-600 to-blue-500 rounded-2xl drop-shadow-md hover:drop-shadow-xl transition-all duration-300 hover:-translate-y-1 text-white">
                     <div className="flex-1 text-right">
-                      <div className="text-xs font-medium text-white/70 uppercase tracking-wider">Explore</div>
+                      <div className="text-sm font-medium text-white/70 uppercase tracking-wider">Explore</div>
                       <p className="font-semibold text-white">More Articles</p>
                     </div>
                     <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
@@ -290,10 +190,10 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   <h2 className="text-2xl font-bold text-neutral-900 mb-4">Frequently Asked Questions</h2>
                   <FaqSection items={faqItems} />
                 </div>
-              )}
-              
+              )}              
             </article>
-            <div className="lg:col-span-4">
+
+            <div className="min-w-0 lg:col-span-4">
               <div className="lg:sticky lg:top-20">
                 <BlogSidebar currentPostSlug={post.slug} relatedPosts={relatedPosts} />
               </div>
@@ -303,73 +203,17 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       </section>
 
       {/* Call-to-Action Section */}
-      <section className="w-full bg-gradient-to-br from-indigo-500/10 via-indigo-200/20 to-indigo-500/10 py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-500 p-4 sm:p-10">
-              <div className="relative grid grid-cols-1 lg:grid-cols-2 items-center gap-6">
-                {/* left: Content */}
-                <div className="space-y-3">
-                  <Heading
-                    badge="Built for Modern Business"
-                    title="Ready for GetSetTime To Manage Your Appointments"
-                    description="Switch your manual operations to a unified scheduling platform to meet modern needs like online booking, reminders and more."
-                    titleClassName="text-3xl font-bold text-white md:text-4xl lg:text-[40px]"
-                    descriptionClassName = "text-white"
-                  />
-                  
-                  <div className="mt-8">
-                    <Link href={`${LOGIN_URL}`} target="_blank" aria-label="Get Started - Blog Detail" className="rounded-xl bg-white px-4 py-2.5 text-sm text-indigo-600 transition">Get Started</Link>
-                  </div>
-
-                  <div className="mt-8 flex flex-wrap gap-3 text-white">
-                    {['Online booking', 'Auto reminders', 'Team calendar'].map((item) => (
-                      <span key={item} className="text-white flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg> {item}</span>
-                    ))}
-                  </div>
-                </div>
-                {/* right: Image */}
-                <div className="relative mx-auto w-full hidden lg:block">
-                  <div className="rounded-xl bg-white/14 sm:p-4 backdrop-blur-xl">
-                    <div className="rounded-xl bg-white p-3 sm:p-4 drop-shadow-xl">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="font-semibold text-neutral-900">Today’s bookings</div>
-                          <div>Live preview</div>
-                        </div>
-                        <div className="h-2 w-2 rounded-full bg-emerald-600" />
-                      </div>
-                      <div className="mt-5 space-y-3">
-                        {[
-                          { time: '10:00 AM', title: 'Consultation' },
-                          { time: '12:30 PM', title: '15 Minutes chat' },
-                          { time: '03:00 PM', title: 'Follow-up Call' },
-                        ].map((item) => (
-                          <div key={item.time} className="flex items-center justify-between rounded-lg bg-neutral-50 px-3 sm:px-4 py-2 sm:py-3">
-                            <div>
-                              <div className="text-sm sm:text-base font-medium text-neutral-900">{item.title}</div>
-                              <div className="text-xs sm:text-sm text-neutral-600">{item.time}</div>
-                            </div>
-                            <span className="rounded-md bg-emerald-50 px-2 sm:px-3 py-1 text-xs sm:text-sm font-medium text-emerald-700">Confirmed</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-4 rounded-xl bg-indigo-50 p-4">
-                        <div>Reminders sent</div>
-                        <div className="text-2xl font-bold text-neutral-900">1,284</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="absolute -right-5 -bottom-6 hidden lg:block rounded-xl bg-white px-4 py-3 drop-shadow-xl animate-float">
-                    <div>No-show reduction</div>
-                    <div className="text-xl font-bold text-neutral-900">-32%</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+      <CallToAction
+        badge="Built for Modern Business"
+        title="What would your day look like with less time spent scheduling?"
+        description="Switch your manual operations to a unified scheduling platform to meet modern needs like online booking, reminders and more."
+        buttonLink={`${LOGIN_URL}`}
+        buttonText="Sign Up for Free"
+        buttonAriaLabel="Get Started - Home"
+        buttonSource="home-cta"
+        buttonTone="light"
+        highlights={["Online booking", "Auto reminders", "Team calendar"]}
+      />
     </>
   );
 }

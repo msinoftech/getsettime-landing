@@ -1,8 +1,9 @@
-export const APP_NAME = "GetSetTime";
-export const BASE_URL = "https://www.getsettime.com";
-export const LOGIN_URL = "https://app.getsettime.com";
-export const REGISTER_URL = "https://app.getsettime.com/register";
-export const REGISTER_GOOGLE_URL = "https://app.getsettime.com/register?g_signup=1";
+export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME;
+export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+export const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_URL;
+export const REGISTER_URL = process.env.NEXT_PUBLIC_REGISTER_URL;
+export const REGISTER_GOOGLE_URL = process.env.NEXT_PUBLIC_REGISTER_GOOGLE_URL;
+
 
 export const contactInfo = {
   logo: "/getsettime-logo.jpg",

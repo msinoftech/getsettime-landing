@@ -92,7 +92,8 @@ export default function TrustedCompanies() {
   }, [shouldSlide]);
 
   return (
-    <section className="bg-neutral-50 py-14 sm:py-20">
+    <section className="bg-slate-50 py-14 sm:py-20">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200 to-transparent" aria-hidden />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-2 text-center mb-4">
           <Heading
@@ -121,6 +122,8 @@ export default function TrustedCompanies() {
                     alt={`${company.name} logo`}
                     width={50}
                     height={50}
+                    priority={true}
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="rounded-lg p-2 object-contain sm:grayscale sm:brightness-90 transition hover:grayscale-0 hover:brightness-100"
                   />
                 </div>

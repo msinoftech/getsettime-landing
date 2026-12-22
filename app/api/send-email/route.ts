@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
-type FormType = "contact" | "demo" | "free-booking" | "newsletter";
+type FormType = "contact" | "solutions" | "claim_free" | "newsletter";
 
 type ContactPayload = {
   name: string;
@@ -11,7 +11,7 @@ type ContactPayload = {
   message: string;
 };
 
-type DemoPayload = {
+type SolutionsPayload = {
   fullName: string;
   businessName: string;
   businessType: string;
@@ -20,10 +20,10 @@ type DemoPayload = {
   staffCount?: string;
   bookingMethod?: string;
   improvements?: string[];
-  additionalInfo?: string;
+  message?: string;
 };
 
-type FreeBookingPayload = {
+type ClaimFreeBookingPayload = {
   fullName: string;
   businessName: string;
   businessType: string;
@@ -33,7 +33,7 @@ type FreeBookingPayload = {
   phone: string;
   bookingMethod: string;
   staffCount: string;
-  services: string;
+  message: string;
   preferredTime: string;
 };
 
@@ -53,16 +53,6 @@ function formatDate() {
     day: "numeric",
     month: "short",
     year: "numeric",
-  });
-}
-
-function formatDateTime() {
-  return new Date().toLocaleString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
   });
 }
 
@@ -90,6 +80,7 @@ function emailShell({
   email,
   phone,
   footerNote,
+  showReply = true,
 }: {
   headerTitle: string;
   subtitle: string;
@@ -99,10 +90,17 @@ function emailShell({
   email: string;
   phone?: string;
   footerNote: string;
+  showReply?: boolean;
 }) {
   const mailtoLink = `mailto:${encodeURIComponent(email)}`;
   const digits = String(phone || "").replace(/\D/g, "");
   const whatsappLink = digits ? `https://wa.me/${digits}` : "";
+  const replyButton = showReply
+    ? `<a href="${mailtoLink}" style="display: inline-block; background-color: #4b39f4; color: #ffffff; font-weight: bold; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; margin-right: 12px;">Reply via Email</a>`
+    : "";
+  const whatsappButton = whatsappLink
+    ? `<a href="${whatsappLink}" style="display: inline-block; background-color: #ffffff; color: #4b39f4; font-weight: bold; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; border: 2px solid #4b39f4;">Reply on WhatsApp</a>`
+    : "";
 
   return `<div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 24px;">
     <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
@@ -119,20 +117,17 @@ function emailShell({
         <div style="display: inline-block; background-color: #edf2f7; color: #4a5568; font-size: 13px; padding: 6px 12px; border-radius: 6px; margin-bottom: 20px;">Lead Source: ${escapeHtml(leadSource)}</div>
         <table cellpadding="0" cellspacing="0" border="0" width="100%" style="font-size: 14px;">
           ${rowsHtml}
-          ${row("Date", formatDateTime())}
         </table>
         ${
           messageHtml
             ? `<div style="margin-top: 24px; padding: 16px; background-color: #f8f8f8; border-radius: 8px; font-size: 14px; color: #333; line-height: 1.5;">${messageHtml}</div>`
             : ""
         }
-        <div style="margin-top: 24px;">
-          <a href="${mailtoLink}" style="display: inline-block; background-color: #4b39f4; color: #ffffff; font-weight: bold; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; margin-right: 12px;">Reply via Email</a>
-          ${ whatsappLink ? 
-            `<a href="${whatsappLink}" style="display: inline-block; background-color: #ffffff; color: #4b39f4; font-weight: bold; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; border: 2px solid #4b39f4;">Reply on WhatsApp</a>`
-              : ""
-          }
-        </div>
+        ${
+          replyButton || whatsappButton
+            ? `<div style="margin-top: 24px;">${replyButton}${whatsappButton}</div>`
+            : ""
+        }
       </div>
     </div>
     <p style="text-align: center; color: #a0a0a0; font-size: 12px; margin-top: 20px;">${escapeHtml(footerNote)}</p>
@@ -142,20 +137,24 @@ function emailShell({
 function buildContactEmail(data: ContactPayload): MailContent | NextResponse {
   const { name, email, phone, professions, message } = data;
 
-  if (!name || !email || !phone || !professions || !message) {
+  if (!name?.trim() || !email?.trim() || !message?.trim()) {
     return NextResponse.json(
       { success: false, error: "Missing required fields" },
       { status: 400 }
     );
   }
 
+  const professionLabel = professions?.trim() || "";
+
   return {
-    fromName: name,
+    fromName: "GetSetTime",
     fromEmail: email,
-    subject: `📩 New Contact Inquiry: ${name} — ${professions} (${formatDate()})`,
+    subject: professionLabel
+      ? `New Contact Inquiry: ${name} - ${professionLabel}`
+      : `New Contact Inquiry: ${name}`,
     html: emailShell({
       headerTitle: "New Contact Inquiry",
-      subtitle: "You received a new message from your website",
+      subtitle: "A new inquiry has been submitted through your website.",
       leadSource: "Contact Form",
       email,
       phone,
@@ -165,13 +164,13 @@ function buildContactEmail(data: ContactPayload): MailContent | NextResponse {
         row("Email", email),
         row("Phone", phone),
         row("Profession", professions),
+        row("Message", message),
       ].join(""),
-      messageHtml: escapeHtml(message).replace(/\n/g, "<br>"),
     }),
   };
 }
 
-function buildDemoEmail(data: DemoPayload): MailContent | NextResponse {
+function buildDemoEmail(data: SolutionsPayload): MailContent | NextResponse {
   const {
     fullName,
     businessName,
@@ -181,10 +180,10 @@ function buildDemoEmail(data: DemoPayload): MailContent | NextResponse {
     staffCount,
     bookingMethod,
     improvements = [],
-    additionalInfo,
+    message,
   } = data;
 
-  if (!fullName || !businessName || !businessType || !email || !phone) {
+  if (!fullName || !businessName || !businessType || !email) {
     return NextResponse.json(
       { success: false, error: "Missing required fields" },
       { status: 400 }
@@ -194,13 +193,13 @@ function buildDemoEmail(data: DemoPayload): MailContent | NextResponse {
   const improvementsText = improvements.length ? improvements.join(", ") : "—";
 
   return {
-    fromName: fullName,
+    fromName: "GetSetTime",
     fromEmail: email,
-    subject: `🎯 Demo Request: ${fullName} — ${businessType} (${formatDate()})`,
+    subject: `New Solutions Request: ${fullName} — ${businessType}`,
     html: emailShell({
-      headerTitle: "New Demo Request",
-      subtitle: "Someone requested a demo for their business",
-      leadSource: "Demo For Your Business Form",
+      headerTitle: "New Solutions Request",
+      subtitle: "Someone requested solutions for their business.",
+      leadSource: "Solutions Request Form",
       email,
       phone,
       footerNote: "Sent from GetSetTime CRM System • Do not share customer data",
@@ -213,13 +212,13 @@ function buildDemoEmail(data: DemoPayload): MailContent | NextResponse {
         row("Team Size", staffCount || "—"),
         row("Booking Method", bookingMethod || "—"),
         row("Improvements", improvementsText),
-        row("Additional Info", additionalInfo || "—"),
+        row("Message", message || "—"),
       ].join(""),
     }),
   };
 }
 
-function buildFreeBookingEmail(data: FreeBookingPayload): MailContent | NextResponse {
+function buildFreeBookingEmail(data: ClaimFreeBookingPayload): MailContent | NextResponse {
   const {
     fullName,
     businessName,
@@ -230,7 +229,7 @@ function buildFreeBookingEmail(data: FreeBookingPayload): MailContent | NextResp
     phone,
     bookingMethod,
     staffCount,
-    services,
+    message,
     preferredTime,
   } = data;
 
@@ -243,7 +242,7 @@ function buildFreeBookingEmail(data: FreeBookingPayload): MailContent | NextResp
     !phone ||
     !bookingMethod ||
     !staffCount ||
-    !services ||
+    !message ||
     !preferredTime
   ) {
     return NextResponse.json(
@@ -253,13 +252,13 @@ function buildFreeBookingEmail(data: FreeBookingPayload): MailContent | NextResp
   }
 
   return {
-    fromName: fullName,
+    fromName: "GetSetTime",
     fromEmail: email,
-    subject: `📅 Free Booking Setup: ${fullName} — ${businessType} (${formatDate()})`,
+    subject: `Claim Free Booking Request: ${fullName} — ${businessType}`,
     html: emailShell({
-      headerTitle: "Free Booking Page Setup",
-      subtitle: "New free booking page challenge submission",
-      leadSource: "Free Booking Setup Form",
+      headerTitle: "Claim Free Booking Request",
+      subtitle: "A new free booking page request has been submitted.",
+      leadSource: "Claim Free Booking Request Form",
       email,
       phone,
       footerNote: "Sent from GetSetTime CRM System • Do not share customer data",
@@ -267,13 +266,13 @@ function buildFreeBookingEmail(data: FreeBookingPayload): MailContent | NextResp
         row("Full Name", fullName),
         row("Business Name", businessName),
         row("Business Type", businessType),
-        row("Website/Instagram", website || "—"),
+        row("Website", website || "—"),
         row("Country", country),
         row("Email", email),
         row("Phone", phone),
         row("Booking Method", bookingMethod),
         row("Staff Count", staffCount),
-        row("Main Services", services),
+        row("Message", message),
         row("Preferred Call Time", preferredTime),
       ].join(""),
     }),
@@ -293,13 +292,14 @@ function buildNewsletterEmail(data: NewsletterPayload): MailContent | NextRespon
   return {
     fromName: "Newsletter Subscriber",
     fromEmail: email,
-    subject: `🔔 New Newsletter Subscriber: ${email} (${formatDate()})`,
+    subject: `Newsletter Subscriber`,
     html: emailShell({
-      headerTitle: "New Newsletter Subscription",
-      subtitle: "A new user has subscribed to your newsletter",
+      headerTitle: "Newsletter Subscriber",
+      subtitle: "A new user has subscribed to your newsletter.",
       leadSource: "Newsletter Form",
       email,
-      footerNote: "This email was sent from your website newsletter subscription form.",
+      showReply: false,
+      footerNote: "Sent from GetSetTime CRM System • Do not share customer data",
       rowsHtml: row("Email", email),
     }),
   };
@@ -308,7 +308,7 @@ function buildNewsletterEmail(data: NewsletterPayload): MailContent | NextRespon
 function resolveFormType(body: Record<string, unknown>): FormType | null {
   if (typeof body.formType === "string") {
     const type = body.formType as FormType;
-    if (["contact", "demo", "free-booking", "newsletter"].includes(type)) {
+    if (["contact", "solutions", "claim_free", "newsletter"].includes(type)) {
       return type;
     }
   }
@@ -318,10 +318,10 @@ function resolveFormType(body: Record<string, unknown>): FormType | null {
     return "newsletter";
   }
   if ("businessName" in body && "preferredTime" in body) {
-    return "free-booking";
+    return "claim_free";
   }
   if ("businessName" in body && ("improvements" in body || "additionalInfo" in body)) {
-    return "demo";
+    return "solutions";
   }
   if ("name" in body && "professions" in body && "message" in body) {
     return "contact";
@@ -367,11 +367,11 @@ export async function POST(req: Request) {
       case "contact":
         mail = buildContactEmail(body as ContactPayload);
         break;
-      case "demo":
-        mail = buildDemoEmail(body as DemoPayload);
+      case "solutions":
+        mail = buildDemoEmail(body as SolutionsPayload);
         break;
-      case "free-booking":
-        mail = buildFreeBookingEmail(body as FreeBookingPayload);
+      case "claim_free":
+        mail = buildFreeBookingEmail(body as ClaimFreeBookingPayload);
         break;
       case "newsletter":
         mail = buildNewsletterEmail(body as NewsletterPayload);

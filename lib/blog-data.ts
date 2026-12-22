@@ -103,7 +103,7 @@ export const blogPosts: BlogPost[] = [
     category: "General",
     publishedAt: "2026-01-29",
     metaTitle: "Schedule Your Appointments Smartly with Clients Without Human Interruptions",
-    metaDescription: "When AI-powered technology smartly schedules appointments, yet professionals like doctors, wellness consultants, and therapists feel stressed managing Manual calendars due to double-bookings, missed calls, and frustrated schedules.",
+    metaDescription: "Eliminate double-bookings and missed calls. Learn how doctors and therapists can automate client appointment scheduling without manual stress.",
     keywords: "",
     faq: [
       {
@@ -123,7 +123,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: "2",
     slug: "much-needed-appointment-booking-system-for-doctors",
-    title: "A Much-Needed Appointment Booking System for Doctors That Work Around the Clock",
+    title: "Appointment Booking System for Doctors That Work Around the Clock",
     excerpt: "Suppose you are managing a clinic and planning to adopt digital solutions for online appointment booking. It may appear complex at first, don't worry—it's simpler than it seems. In reality, this system is efficient for managing daily schedules effortlessly.",
     content: `
      <p>Suppose you are managing a clinic and planning to adopt digital solutions for online appointment booking. It may appear complex at first, don't worry—it's simpler than it seems. In reality, this system is efficient for managing daily schedules effortlessly.</p>
@@ -232,8 +232,8 @@ export const blogPosts: BlogPost[] = [
     },
     category: "Healthcare",
     publishedAt: "2026-02-20",
-    metaTitle: "A Much-Needed Appointment Booking System for Doctors That Work Around the Clock",
-    metaDescription: "Suppose you are managing a clinic and planning to adopt digital solutions for online appointment booking. It may appear complex at first, don't worry—it's simpler than it seems. In reality, this system is efficient for managing daily schedules effortlessly.",
+    metaTitle: "Appointment Booking System for Doctors That Work Around the Clock",
+    metaDescription: "Simplify clinic management with an online appointment booking system for doctors—reduce admin work and manage daily schedules effortlessly.",
     keywords: "",
     faq: [
       {
@@ -325,7 +325,7 @@ export const blogPosts: BlogPost[] = [
     category: "General",
     publishedAt: "2026-05-19",
     metaTitle: "Basics of Scheduling Software: What It Is, How It Works and Who Can Use",
-    metaDescription: "Still managing appointments manually is a common practice in service-based businesses. But it is now costly and inefficient when it can be handled automatically.",
+    metaDescription: "Still managing appointments manually? Learn what scheduling software is, how it works, and how automating bookings saves time and money.",
     keywords: "",
     faq: [
       {
@@ -857,14 +857,14 @@ export const blogPosts: BlogPost[] = [
     category: "",
     publishedAt: "2026-09-25",
     metaTitle: "7 Successful Tips: How To Manage A Dental Clinic?",
-    metaDescription: "Whether you manage an independent dental practice, a growing clinic, or a multi-provider dental hospital, the following seven tips can help improve day-to-day operations.",
+    metaDescription: "Manage an independent dental practice or multi-provider clinic more smoothly with these 7 proven tips to streamline daily clinic operations.",
     keywords: "",
     faq: [],
   },
   {
     id: "7",
     slug: "attract-patients-to-your-clinic",
-    title: "Creative Ways: How to Attract Patients to Your Clinic",
+    title: "Creative Ways to Attract Patients to Your Clinic",
     excerpt: "Here are practical and creative ways to increase patient volume while building a stronger local reputation.",
     content: 
     `
@@ -951,7 +951,7 @@ export const blogPosts: BlogPost[] = [
     },
     category: "",
     publishedAt: "2026-10-01",
-    metaTitle: "Creative Ways to Attract Patients to Your Clinic | GetSetTime",
+    metaTitle: "Creative Ways to Attract Patients to Your Clinic",
     metaDescription: "Here are practical and creative ways to increase patient volume while building a stronger local reputation.",
     keywords: "",
     faq: [],
@@ -959,7 +959,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: "8",
     slug: "how-to-reduce-waiting-time-at-a-dermatology-clinic",
-    title: "How to Reduce Patient Waiting Time at a Dermatology Clinic",
+    title: "Practical Guide to Reducing Dermatology Clinic Waiting Time",
     excerpt: "Learn how to reduce patient waiting time at a dermatology clinic and organise long queues with dermatologist software",
     content: 
     `
@@ -1112,7 +1112,7 @@ export const blogPosts: BlogPost[] = [
       role: "CEO"
     },
     category: "",
-    publishedAt: "2026-12-10",
+    publishedAt: "2026-12-09",
     metaTitle: "Best Practice Tips for Managing a Dermatology Clinic",
     metaDescription: "A good management system is that which aligns with your clinic's environment, streamlines operations, and proves beneficial for both your staff and your patients.",
     keywords: "",

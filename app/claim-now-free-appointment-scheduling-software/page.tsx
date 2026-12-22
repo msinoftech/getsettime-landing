@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import { APP_NAME, BASE_URL, contactInfo, REGISTER_URL } from "@/lib/config";
+import { buildStandardPageSchema } from "@/lib/schema/page-graph";
 import ClaimFreeBookingButton from "../component/ClaimFreeBookingButton";
-import FreeBookingSetupForm from "../component/FreeBookingSetupForm";
+import ClaimFreeBookingForm from "../component/ClaimFreeBookingForm";
 import FreeBookingPhoneMockup from "../component/FreeBookingPhoneMockup";
 import Heading from "../component/Heading";
 import Card from "../component/Card";
 import { FaqSection } from "../component/FaqSection";
 import ScreenGate from "@/app/component/ScreenGate";
+import DemoVideoButton from "@/app/component/DemoVideoButton";
+import Button from "@/app/component/ui/button/Button";
+import { TestimonialSlider } from "@/app/component/TestimonialSlider";
 
 const pageUrl = `${BASE_URL}/claim-now-free-appointment-scheduling-software`;
 
 export const metadata: Metadata = {
-  title: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
-  description: `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`,
+  title: `Free Online Booking Page Setup | ${APP_NAME}`,
+  description: `Apply for a free GetSetTime booking page for your service business. See what setup includes, check eligibility and learn how customers can book online.`,
   keywords: [
     "free booking page",
     "free online booking page",
@@ -29,8 +32,8 @@ export const metadata: Metadata = {
     canonical: pageUrl,
   },
   openGraph: {
-    title: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
-    description: `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`,
+    title: `Free Online Booking Page Setup | ${APP_NAME}`,
+    description: `Apply for a free GetSetTime booking page for your service business. See what setup includes, check eligibility and learn how customers can book online.`,
     url: pageUrl,
     type: "website",
     siteName: `${APP_NAME}`,
@@ -40,14 +43,14 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
+        alt: ``,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
-    description: `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`,
+    title: `Free Online Booking Page Setup | ${APP_NAME}`,
+    description: `Apply for a free GetSetTime booking page for your service business. See what setup includes, check eligibility and learn how customers can book online.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
@@ -78,42 +81,44 @@ const partnerLogos = [
 
 const stats = [
   {
-    value: "500+",
-    label: "Businesses Trust Us",
+    value: "One link",
+    label: "For every booking",
     icon: (
       <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-        <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
       </svg>
     ),
   },
   {
-    value: "50,000+",
-    label: "Appointments Booked Daily",
+    value: "Reminders",
+    label: "Sent automatically",
     icon: (
       <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <path d="M16 2v4M8 2v4M3 10h18" />
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
       </svg>
     ),
   },
   {
-    value: "95%",
-    label: "Customer Satisfaction",
+    value: "Meet link",
+    label: "Added when needed",
     icon: (
       <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-        <path d="m7 14 4-4 4 4 5-6" />
+        <path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14" />
+        <rect x="3" y="6" width="12" height="12" rx="2" />
       </svg>
     ),
   },
   {
-    value: "24 Hrs",
-    label: "Setup Time",
+    value: "Reschedule",
+    label: "Clients change the visit",
     icon: (
       <svg className="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 6v6l4 2" />
+        <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8" />
+        <path d="M21 3v5h-5" />
+        <path d="M21 12a9 9 0 0 1-15.5 6.3L3 16" />
+        <path d="M3 21v-5h5" />
       </svg>
     ),
   },
@@ -122,55 +127,55 @@ const stats = [
 const businesses = [
   {
     title: "Salons & Spas",
-    icon: '<svg viewBox="0 0 18 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-12 h-12"><path d="M5.42 9.42 8 12"/><circle cx="4" cy="8" r="2"/><path d="m14 6-8.58 8.58"/><circle cx="4" cy="16" r="2"/><path d="M10.8 14.8 14 18"/></svg>',
+    icon: '<svg viewBox="0 0 18 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M5.42 9.42 8 12"/><circle cx="4" cy="8" r="2"/><path d="m14 6-8.58 8.58"/><circle cx="4" cy="16" r="2"/><path d="M10.8 14.8 14 18"/></svg>',
     color: "text-pink-500",
     bg: "bg-pink-50",
   },
   {
     title: "Clinics & Doctors",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-10 h-10"><path d="M12 11v4"/><path d="M14 13h-4"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M18 6v14"/><path d="M6 6v14"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M12 11v4"/><path d="M14 13h-4"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M18 6v14"/><path d="M6 6v14"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
     color: "text-indigo-500",
     bg: "bg-indigo-50",
   },
   {
     title: "Consultants & Coaches",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-10 h-10"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     color: "text-emerald-500",
     bg: "bg-emerald-50",
   },
   {
     title: "Agencies & Freelancers",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-10 h-10"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
     color: "text-violet-500",
     bg: "bg-violet-50",
   },
   {
     title: "Fitness Trainers",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-10 h-10"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg>',
     color: "text-orange-500",
     bg: "bg-orange-50",
   },
   {
     title: "Home Services",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-10 h-10"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     color: "text-cyan-500",
     bg: "bg-cyan-50",
   },
   {
     title: "Therapists & Counselors",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-10 h-10"><path d="M14 4.5a1 1 0 0 1 5 0 .5.5 0 0 0 .5.5 1 1 0 0 1 0 5c-.81 0-1.8-.7-2.5 0l-1.958 1.957a.15.15 0 0 1-.252-.072l-.493-2.07a.15.15 0 0 0-.111-.112l-2.072-.494a.15.15 0 0 1-.072-.252L14 7c.7-.7 0-1.69 0-2.5"/><path d="m16 20-1-2"/><path d="m20 16-2-1"/><path d="m4 8 2 1"/><path d="m8 4 1 2"/><path d="M9.698 14.19a.15.15 0 0 0 .112.112l2.074.489a.15.15 0 0 1 .072.252L10 17c-.7.7 0 1.69 0 2.5a1 1 0 0 1-5 0 .495.495 0 0 0-.5-.5 1 1 0 0 1 0-5c.81 0 1.8.7 2.5 0l1.956-1.957a.15.15 0 0 1 .252.072z"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M14 4.5a1 1 0 0 1 5 0 .5.5 0 0 0 .5.5 1 1 0 0 1 0 5c-.81 0-1.8-.7-2.5 0l-1.958 1.957a.15.15 0 0 1-.252-.072l-.493-2.07a.15.15 0 0 0-.111-.112l-2.072-.494a.15.15 0 0 1-.072-.252L14 7c.7-.7 0-1.69 0-2.5"/><path d="m16 20-1-2"/><path d="m20 16-2-1"/><path d="m4 8 2 1"/><path d="m8 4 1 2"/><path d="M9.698 14.19a.15.15 0 0 0 .112.112l2.074.489a.15.15 0 0 1 .072.252L10 17c-.7.7 0 1.69 0 2.5a1 1 0 0 1-5 0 .495.495 0 0 0-.5-.5 1 1 0 0 1 0-5c.81 0 1.8.7 2.5 0l1.956-1.957a.15.15 0 0 1 .252.072z"/></svg>',
     color: "text-red-500",
     bg: "bg-red-50",
   },
   {
     title: "Photographers",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-10 h-10"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>',
     color: "text-amber-500",
     bg: "bg-amber-50",
   },
   {
     title: "Any Business\nThat Takes Appointments",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-10 h-10"><path d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="w-8 h-8"><path d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>',
     color: "text-indigo-500 ",
     bg: "bg-indigo-50",
   },
@@ -293,197 +298,80 @@ const faqItems = [
 
 const testimonials = [
   {
+    id: "ava-reynolds",
     name: "Ava Reynolds",
-    role: "Salon Owner, Mumbai",
-    image: "/salon-profile.webp",
-    review: '"GetSetTime completely transformed how we manage appointments. Our bookings increased by 60% in the first month!"',
+    role: "Salon Owner",
+    review: "GetSetTime completely transformed how we manage appointments. Our bookings increased by 60% in the first month!",
   },
   {
+    id: "mia-taylor",
     name: "Dr. Mia Taylor",
-    role: "Dentist, New York",
-    image: "/dentist-profile.webp",
-    review: '"No-shows reduced by 70% after we started using automated reminders. Highly recommend!"',
+    role: "Dentist",
+    review: "No-shows reduced by 70% after we started using automated reminders. Highly recommend!",
   },
   {
+    id: "camille-dubois",
     name: "Camille Dubois",
-    role: "Business Coach, London",
-    image: "/physiotherapy-profile.webp",
-    review: '"The free setup was amazing. Our new booking page looks so professional and our clients love it!"',
+    role: "Business Coach",
+    review: "The free setup was amazing. Our new booking page looks so professional and our clients love it!",
   },
 ];
 
-const schemaData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${BASE_URL}/#organization`,
-      "name": `${APP_NAME}`,
-      "url": `${BASE_URL}`,
-      "image": {
-        "@type": "ImageObject",
-        "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "width": 1200,
-        "height": 630,
-      },
-      "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and service professionals. Simple to set up, smart enough to run itself.",
-      "slogan": "Precision Scheduling for Modern Care",
-      "foundingDate": "2025",
-      "areaServed": "Worldwide",
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "availableLanguage": ["English", "Hindi", "Punjabi"],
-          "areaServed": "Worldwide",
-        },
-        {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "availableLanguage": ["English", "Hindi", "Punjabi"],
-          "areaServed": "Worldwide",
-        },
-      ],
-      "sameAs": [
-        "https://www.facebook.com/getsettime",
-        "https://x.com/getsettime",
-        "https://www.instagram.com/getsettime",
-        "https://www.youtube.com/@GetSetTime",
-      ],
+export function getClaimNowPageSchema() {
+  const path = "/claim-now-free-appointment-scheduling-software";
+  const description = `Apply for a free GetSetTime booking page for your service business. See what setup includes, check eligibility and learn how customers can book online.`;
+
+  return buildStandardPageSchema({
+    path,
+    name: `Free Online Booking Page Setup | ${APP_NAME}`,
+    description,
+    breadcrumbs: [
+      { name: "Home", url: "/" },
+      { name: "Claim Free Booking Page", url: path },
+    ],
+    faqs: faqItems.map((item) => ({
+      question: item.title,
+      answer: item.content.replace(/<[^>]+>/g, " "),
+    })),
+    webApplication: {
+      name: `${APP_NAME}`,
+      description: "Claim a free professional booking page with GetSetTime. We set it up in 24 hours so customers can book appointments online 24/7.",
+      featureList: getFreeFeatures,
     },
-    {
-      "@type": "WebPage",
-      "@id": `${pageUrl}/#webpage`,
-      "url": pageUrl,
-      "name": `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
-      "description": `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`,
-      "inLanguage": "en",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-      },
-      "about": {
+    extra: [
+      {
+        "@type": "Offer",
         "@id": `${pageUrl}/#offer`,
-      },
-      "mainEntity": {
-        "@id": `${pageUrl}/#offer`,
-      },
-      "publisher": {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "width": 1200,
-        "height": 630,
-      },
-      "breadcrumb": {
-        "@id": `${pageUrl}/#breadcrumb`,
-      },
-    },
-    {
-      "@type": "Offer",
-      "@id": `${pageUrl}/#offer`,
-      "name": "Free Booking Page Setup",
-      "description":
-        "Get a professional branded booking page set up for your business in 24 hours — free. Includes service and staff setup, confirmation emails, Google Calendar guidance, and a mobile-friendly booking experience. Limited to the first 100 businesses.",
-      "url": pageUrl,
-      "price": "0",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/LimitedAvailability",
-      "eligibleQuantity": {
-        "@type": "QuantitativeValue",
-        "value": 100,
-      },
-      "seller": {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Free Booking Page Setup",
-        "provider": {
+        name: "Free Booking Page Setup",
+        description: "Get a professional branded booking page set up for your business in 24 hours — free. Includes service and staff setup, confirmation emails, Google Calendar guidance, and a mobile-friendly booking experience. Limited to the first 100 businesses.",
+        url: pageUrl,
+        price: "0",
+        priceCurrency: "INR",
+        availability: "https://schema.org/LimitedAvailability",
+        eligibleQuantity: {
+          "@type": "QuantitativeValue",
+          value: 100,
+        },
+        seller: {
           "@id": `${BASE_URL}/#organization`,
         },
-        "serviceType": "Online booking page setup",
-        "areaServed": "Worldwide",
-      },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${pageUrl}/#softwareapplication`,
-      "name": `${APP_NAME}`,
-      "alternateName": `${APP_NAME}`,
-      "description":
-        "Claim a free professional booking page with GetSetTime. We set it up in 24 hours so customers can book appointments online 24/7.",
-      "url": pageUrl,
-      "image": {
-        "@type": "ImageObject",
-        "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "width": 1200,
-        "height": 630,
-      },
-      "inLanguage": "en",
-      "author": {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      "publisher": {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Appointment Scheduling Software",
-      "operatingSystem": "All — Web-based, no installation required",
-      "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-      "featureList": getFreeFeatures,
-      "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-      "installUrl": `${REGISTER_URL}`,
-      "offers": {
-        "@id": `${pageUrl}/#offer`,
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${pageUrl}/#breadcrumb`,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": `${BASE_URL}`,
+        itemOffered: {
+          "@type": "Service",
+          name: "Free Booking Page Setup",
+          provider: {
+            "@id": `${BASE_URL}/#organization`,
+          },
+          serviceType: "Online booking page setup",
+          areaServed: "Worldwide",
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Claim Free Booking Page",
-          "item": pageUrl,
-        },
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${pageUrl}/#faq`,
-      "mainEntity": faqItems.map((item) => ({
-        "@type": "Question",
-        "name": item.title,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": item.content,
-        },
-      })),
-    },
-  ],
-};
+      },
+    ],
+  });
+}
 
 export default function FreeBookingPage() {
   return (
     <>
-        <Script
-          id="claim-free-booking-page-schema"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-        />
-
         {/* Hero Section */}
         <section className="sm:bg-gray-50 py-14 sm:py-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -494,13 +382,13 @@ export default function FreeBookingPage() {
                         <div className="lg:col-span-7 space-y-5">
                           <Heading
                               badge="Free Booking Page Challenge"
-                              title="Free Booking Page Setup in 24 Hours"
-                              highlightText="for Service Businesses"
+                              title="Get a Free Booking Page for Your"
+                              highlightText="Service Business"
                               description={
                                 <>Join the GetSetTime Free Booking Page Challenge. <br/> We are helping 100 service businesses get a professional booking page live in 24 hours.</>
                               }
                               headingTag="h1"
-                              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
+                              titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
                           />
 
                           <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -520,31 +408,25 @@ export default function FreeBookingPage() {
                               <span>
                                 <svg fill="currentColor" viewBox="0 0 24 24" className="w-9 h-9 text-indigo-600"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="m5.705 3.71-1.41-1.42C1 5.563 1 7.935 1 11h1l1-.063C3 8.009 3 6.396 5.705 3.71zm13.999-1.42-1.408 1.42C21 6.396 21 8.009 21 11l2-.063c0-3.002 0-5.374-3.296-8.647zM12 22a2.98 2.98 0 0 0 2.818-2H9.182A2.98 2.98 0 0 0 12 22zm7-7.414V10c0-3.217-2.185-5.927-5.145-6.742C13.562 2.52 12.846 2 12 2s-1.562.52-1.855 1.258C7.184 4.073 5 6.783 5 10v4.586l-1.707 1.707A.996.996 0 0 0 3 17v1a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-1a.996.996 0 0 0-.293-.707L19 14.586z"></path></g></svg>
                               </span>
-                              <p><strong>We are accepting only the first 100 businesses</strong>.<br/> Claim your free setup before slots run out!</p>
+                              <div><strong>We are accepting only the first 100 businesses</strong>.<br/> Claim your free setup before slots run out!</div>
                           </div>
 
                           <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
                               <ClaimFreeBookingButton className="bg-indigo-600 text-white text-sm px-4 py-3 rounded-xl flex items-center justify-center gap-3 disabled:opacity-70">
                               Claim My Free Booking Page
                               </ClaimFreeBookingButton>
-
-                              <Link href="/app-functionality-demo-video" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm text-gray-800 drop-shadow-lg transition">
-                              <span className="flex h-5 w-5 items-center justify-center rounded-full border border-neutral-200"><svg className="translate-x-px" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                              </span>
-                              Watch 60-sec Demo
-                              </Link>
+                              <DemoVideoButton />
                           </div>
 
                           
                           <div className="free-booking-feature flex flex-wrap gap-1">
                               {trustItems.map((t) => (
-                              <span key={t.label} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-xs text-neutral-700 drop-shadow-sm">
+                              <span key={t.label} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm">
                                   <TrustIcon type={t.icon} />
                                   {t.label}
                               </span>
                               ))}
                           </div>
-
                         </div>
 
                         {/* Phone mockup */}
@@ -556,11 +438,11 @@ export default function FreeBookingPage() {
                     <ScreenGate minWidth={768}>
                     <div className="flex flex-col gap-2 space-y-4 mt-6">
                       <div className="rounded-2xl bg-white py-6 px-4 sm:px-6">
-                          <div className="text-center text-md font-semibold text-neutral-900">Trusted by service businesses worldwide</div>
+                          <div className="text-center text-md font-medium text-neutral-900">Trusted by service businesses worldwide</div>
                           <div className="flex flex-wrap items-center justify-center xl:justify-between mt-6 gap-4">
                               {partnerLogos.map((p) => (
                               <div key={p.logo}>
-                                  <Image src={p.logo} alt={p.logo} width={110} height={110} className="object-contain grayscale filter"/>
+                                  <Image src={p.logo} alt={p.logo} width={110} height={110} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="object-contain grayscale filter"/>
                               </div>
                               ))}
                           </div>
@@ -569,11 +451,11 @@ export default function FreeBookingPage() {
                       <div className="relative">
                           <div className="grid grid-cols-2 gap-6 rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-5 lg:grid-cols-4  sm:divide-x sm:divide-indigo-100">
                               {stats.map((s) => (
-                              <div key={s.label} className="flex flex-col sm:flex-row items-center justify-left gap-3 sm:px-3">
+                              <div key={s.label} className="flex flex-col sm:flex-row items-center justify-left gap-3">
                                   <span className="text-[#3D3AF3]">{s.icon}</span>
                                   <div className="flex flex-col items-center sm:items-start sm:justify-center text-center sm:text-left">
-                                    <span className="text-xl font-bold text-indigo-700">{s.value}</span>
-                                    <span className="text-xs text-neutral-500">{s.label}</span>
+                                    <span className="text-md font-semibold text-indigo-700">{s.value}</span>
+                                    <span className="text-sm text-neutral-500">{s.label}</span>
                                   </div>
                               </div>
                               ))}
@@ -581,33 +463,32 @@ export default function FreeBookingPage() {
                       </div>
                     </div>
                     </ScreenGate>
-
                   </div>
 
                   {/* Right — Form */}
                   <div className="xl:col-span-4 xl:pl-6">
-                      <FreeBookingSetupForm />
+                      <ClaimFreeBookingForm />
                   </div>
                 </div>
             </div>
         </section>
         
         {/* Perfect For Section */}
-        <section className="sm:py-20">
+        <section className="sm:pt-20">
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-8 grid-cols-1 xl:grid-cols-2">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
               {/* Left */}
-              <div className="rounded-2xl border border-white bg-indigo-50 p-3 sm:p-6 lg:p-8 drop-shadow-lg overflow-hidden">
-                <h2 className="text-2xl sm:text-3xl text-center mb-8 font-bold text-neutral-900 capitalize">Perfect For</h2>
+              <div className="rounded-2xl bg-indigo-50 p-3 py-6 sm:py-0 sm:p-6 lg:p-8 drop-shadow-lg overflow-hidden space-y-4">
+                <h2 className="text-[25px] sm:text-[28px] md:text-[30px] lg:text-[30px] leading-[1.2] text-center text-neutral-900 font-bold capitalize">Perfect For</h2>
                 
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 gap-3">
                   {businesses.map((item, index) => {
                     return (
                       <div key={index} className="group rounded-2xl border border-slate-200 bg-white p-2 text-center transition-all duration-300 hover:-translate-y-2 hover:border-indigo-500 hover:drop-shadow-xl">
                         <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full ${item.bg}`}>
                           <span className={`${item.color}`} dangerouslySetInnerHTML={{ __html: item.icon }} />
                         </div>
-                        <div className="text-xs sm:text-sm font-semibold text-slate-700">{item.title}</div>
+                        <h3 className="text-sm sm:text-sm font-semibold text-neutral-900">{item.title}</h3>
                       </div>
                     );
                   })}
@@ -615,29 +496,27 @@ export default function FreeBookingPage() {
               </div>
 
               {/* Right */}
-              <div className="rounded-2xl border border-white bg-indigo-50 p-3 sm:p-6 lg:p-8 drop-shadow-lg overflow-hidden">
-                <h2 className="text-2xl sm:text-3xl text-center mb-8 font-bold text-neutral-900 capitalize">What You Get —<span className="text-indigo-600"> FREE</span></h2>
+              <div className="rounded-2xl bg-indigo-50 p-3 py-6 sm:py-0 sm:p-6 lg:p-8 drop-shadow-lg overflow-hidden space-y-4">
+                <h2 className="text-[25px] sm:text-[28px] md:text-[30px] lg:text-[30px] leading-[1.2] text-center text-neutral-900 font-bold capitalize">What You Get —<span className="text-indigo-600"> FREE</span></h2>
                 <div className="flex flex-col justify-between gap-6 lg:flex-row">
                   {/* List */}
-                  <div className="flex-1 space-y-4">
+                  <div className="relative z-10 flex-1 space-y-4">
                     {getFreeFeatures.map((item, index) => (
                       <div key={index} className="flex items-start gap-2">
                         <span className="">
                           <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fillRule="evenodd" clipRule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303L11.0303 15.0303C10.7374 15.3232 10.2626 15.3232 9.96967 15.0303L7.96967 13.0303C7.67678 12.7374 7.67678 12.2626 7.96967 11.9697C8.26256 11.6768 8.73744 11.6768 9.03033 11.9697L10.5 13.4393L12.7348 11.2045L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967Z" fill="#00a63e"></path> </g></svg>
                         </span>
-                        <span className="text-sm font-semibold text-neutral-700">
-                          {item}
-                        </span>
+                        <span className="text-sm font-medium text-neutral-700">{item}</span>
                       </div>
                     ))}
                   </div>
                   <ScreenGate minWidth={768}>
                   {/* Gift */}
-                  <div className="max-w-60 lg:max-w-70 sm:ml-auto flex flex-col items-left justify-end relative sm:absolute sm:right-12 sm:bottom-12">
+                  <div className="max-w-60 lg:max-w-50 xl:max-w-60 sm:ml-auto flex flex-col items-left justify-end relative sm:absolute sm:right-10 sm:bottom-12">
                     <div className="relative">
                       <div className="relative rounded-full ">
                         <span className="w-128 h-128 text-indigo-600">
-                          <Image src="/gift-card.webp" alt="Gift" width={256} height={256} className="object-contain"/>
+                          <Image src="/gift-card.webp" alt="Gift" width={256} height={256} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="object-contain"/>
                         </span>
                       </div>
                     </div>
@@ -659,22 +538,20 @@ export default function FreeBookingPage() {
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             {/* Heading */}
             <Heading 
-              title="How the Free Booking Page" 
-              highlightText="Challenge Works"
+              title="How the Free Booking Page Challenge Works" 
               wrapperClassName="text-center"
             />
             {/* Steps */}
             <div className="relative mt-8">
-              <div className="absolute left-[10%] right-[10%] top-10 border-t-2 border-dashed border-indigo-300 hidden lg:block"></div>
-              
-              <div className="grid gap-3 sm:gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+              <div className="absolute left-[10%] right-[10%] top-10 border-t-2 border-dashed border-indigo-300 hidden lg:block"></div>              
+              <div className="grid gap-3 sm:gap-6 grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
                 {steps.map((item, index) => {
                   return (
                     <div key={index} className="group relative flex flex-col items-center rounded-2xl border border-indigo-100/60 bg-indigo-50/20 p-3 text-center sm:p-4 lg:border-transparent lg:bg-transparent lg:p-0">
                       <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white drop-shadow-lg transition-all duration-300 group-hover:-translate-y-1 group-hover:drop-shadow-lg sm:h-20 sm:w-20">
                         <span className={item.color} dangerouslySetInnerHTML={{ __html: item.icon }}/>
                       </div>
-                      <span className="mt-4 text-xs font-semibold uppercase tracking-wide text-indigo-600 sm:mt-6 sm:text-sm sm:normal-case sm:tracking-normal">{item.step}</span>
+                      <span className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-600 sm:mt-6 sm:text-sm sm:normal-case sm:tracking-normal">{item.step}</span>
                       <div className="mt-2 text-md font-semibold text-neutral-900">{item.title}</div>
                       <p>{item.description}</p>
                     </div>
@@ -686,12 +563,11 @@ export default function FreeBookingPage() {
         </section>
 
         {/* From Missed Calls to Confirmed Bookings Section */}
-        <section className=" bg-white relative">
+        <section className="bg-white relative pb-14 sm:pb-20">
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             {/* Heading */}
             <Heading 
-              title="From Missed Calls to" 
-              highlightText="Confirmed Bookings"
+              title="From Missed Calls to Confirmed Bookings"
               wrapperClassName="text-center"
             />
 
@@ -738,6 +614,8 @@ export default function FreeBookingPage() {
                       alt="Customer"
                       width={240}
                       height={240}
+                      priority={true}
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="xl:w-[220px] object-contain"
                     />
                   </div>
@@ -747,80 +625,41 @@ export default function FreeBookingPage() {
           </div>
         </section>
 
-        {/* Loved by Business Owners Section */}
-        <section className="bg-white py-14 sm:py-20">
-          <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-            {/* Heading */}
-            <Heading 
-              title="Loved by" 
-              highlightText="Business Owners"
-              wrapperClassName="text-center"
-            />
-            {/* Cards */}
-            <div className="mt-8 grid gap-8 lg:grid-cols-3">
-              {testimonials.map((item, index) => (
-                <div key={index} className="rounded-2xl bg-white p-4 sm:p-6 lg:p-8 drop-shadow-lg transition-all duration-300 hover:-translate-y-2 hover:drop-shadow-xl">
-                  {/* Stars */}
-                  <div className="mb-5 flex gap-1">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <svg key={index} width="18" height="18" viewBox="0 0 18 18" fill="none">
-                        <path d="M9 0L11.29 6.77L18.5 7.5L13 12.5L14.22 19.23L9 15.75L3.78 19.23L5 12.5L-0.5 7.5L7.71 6.77L9 0Z" fill="#FFD700"/>
-                      </svg>
-                    ))}
-                  </div>
-                  <p>{item.review}</p>
-                  <div className="mt-6 flex items-center gap-3">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      width={48}
-                      height={48}
-                      className="rounded-full object-cover"
-                    />
-                    <div>
-                      <div className="text-md font-bold text-neutral-900">{item.name}</div>
-                      <p>{item.role}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TestimonialSlider
+          badgeLabel="Testimonials"
+          title="Loved by Business Owners"
+          description="Salons, clinics, and coaches use their free booking page to take appointments without the back-and-forth."
+          testimonials={testimonials}
+        />
 
         {/* FAQ */}
-        <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">
-          <div className="absolute inset-0 pointer-events-none hidden md:block">
-            <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-            <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-            <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-          </div>
-
-          <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
-            {/* left: Title */}
-            <div className="space-y-3">
-                <Heading
-                badge="Free Booking Page FAQ"
-                title="Questions before you get started?"
-                description="Clear answers on free booking page, how it works, and how to get started."
-                />
-                
-                <ScreenGate minWidth={768}>
-                <div className="grid gap-4 sm:grid-cols-2 mt-6">
-                  <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-
-                  <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+        <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">          
+          <div className="mx-auto container px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+              {/* left: Title */}
+              <div className="space-y-3">
+                  <Heading
+                  badge="Free Booking Page FAQ"
+                  title="Questions before you get started?"
+                  description="Clear answers on free booking page, how it works, and how to get started."
+                  />
                   
-                  <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                  
-                  <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                </div>
-                </ScreenGate>
+                  <ScreenGate minWidth={768}>
+                    <div className="grid gap-4 sm:grid-cols-2 mt-6">
+                      <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
 
-            </div>
-            {/* right: FAQ Section */}
-            <div>
-                <FaqSection items={faqItems} />
+                      <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                      
+                      <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                      
+                      <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                    </div>
+                  </ScreenGate>
+              </div>
+              {/* right: FAQ Section */}
+              <div>
+                  <FaqSection items={faqItems} />
+              </div>
             </div>
           </div>
         </section>
@@ -845,13 +684,7 @@ export default function FreeBookingPage() {
                 <div className="flex items-center justify-center xl:justify-between gap-2">
                   <div className="flex flex-col gap-2">
                     <div className="flex gap-3 flex-col sm:flex-row md:flex-row xl:flex-row">
-                      <Link href="/contact-us" className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-indigo-600 drop-shadow-md transition">
-                        Claim My Free Booking Page
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                          <path d="M5 12h14" />
-                          <path d="m12 5 7 7-7 7" />
-                        </svg>
-                      </Link>
+                      <Button buttonLink={`${REGISTER_URL}`} buttonText="Claim My Free Booking Page" ariaLabel="Claim My Free Booking Page" tone="light"/>
 
                       <Link href="/app-functionality-demo-video" className="inline-flex items-center justify-center gap-2 border border-white/30 rounded-lg px-4 py-3 text-sm font-semibold text-white drop-shadow-md transition">
                         Watch Demo
@@ -862,7 +695,7 @@ export default function FreeBookingPage() {
                       </Link>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 text-xs text-white/90">
+                    <div className="flex flex-wrap gap-2 text-sm text-white/90">
                       <div className="flex items-center gap-1">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 shrink-0">
                           <circle cx="12" cy="12" r="10" />

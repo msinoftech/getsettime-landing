@@ -21,10 +21,10 @@ export default function Heading({
   description,
   headingTag = "h2",
   wrapperClassName = "space-y-3",
-  badgeClassName = "inline-flex items-center gap-3 rounded-full border border-indigo-200 bg-white/80 px-3 py-1 text-xs font-medium uppercase tracking-widest text-indigo-600 drop-shadow-sm",
+  badgeClassName = "inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3 py-1 text-xs font-medium uppercase tracking-wide text-indigo-600 drop-shadow-sm sm:gap-3 sm:tracking-widest",
   badgeDotClassName = "hidden sm:block h-2 w-2 min-w-2 min-h-2 rounded-full bg-indigo-500",
-  titleClassName = "text-2xl sm:text-3xl font-bold text-neutral-900 md:text-4xl lg:text-[40px] capitalize",
-  highlightClassName = "bg-gradient-to-r from-indigo-700 via-violet-600 to-sky-500 bg-clip-text text-transparent",
+  titleClassName = "text-[25px] sm:text-[28px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-bold text-neutral-900 capitalize",
+  highlightClassName = "bg-gradient-to-r from-indigo-700 to-violet-600 bg-clip-text text-transparent",
   descriptionClassName = "",
 }: HeadingProps) {
   const HeadingTag = headingTag;
@@ -32,12 +32,12 @@ export default function Heading({
   return (
     <div className={wrapperClassName}>
       {badge && (
-        <div className={badgeClassName}>
+        <div className={`${badgeClassName} max-w-full flex-wrap whitespace-normal`}>
           <span className={badgeDotClassName} />
-          {badge}
+          <span className="min-w-0">{badge}</span>
         </div>
       )}
-      <HeadingTag className={titleClassName}>
+      <HeadingTag className={`${titleClassName}`}>
         {title} {highlightText && <span className={highlightClassName}>{highlightText}</span>}
       </HeadingTag>
       {description && (

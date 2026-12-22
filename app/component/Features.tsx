@@ -1,13 +1,13 @@
 "use client";
 import type { FC } from "react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Heading from "./Heading";
 import Card from "./Card";
 
 export const TimelineItem: FC<{ step: number; title: string; desc: string }> = ({ step, title, desc }) => (
   <div className="relative pl-8 pb-2 last:pb-0">
     <div className="absolute left-2 top-0 h-full w-px bg-gradient-to-b from-indigo-500 to-transparent" />
-    <div className="absolute left-[-4px] top-1 w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white drop-shadow-lg">
+    <div className="absolute left-[-4px] top-1 w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center text-sm font-bold text-white drop-shadow-lg">
       {step}
     </div>
     <div className="font-semibold text-neutral-900">{title}</div>
@@ -96,17 +96,12 @@ export const CustomerPanel: FC = () => (
 
 export default function Features() {
   const [active, setActive] = useState<string>("Overview");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
-    <section id="features" className="relative py-14 sm:py-20 scroll-mt-20">
+    <section className="relative py-14 sm:py-20 scroll-mt-20">
       
-      <div className="absolute top-10 left-4 sm:top-16 sm:left-6 md:top-20 md:left-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-indigo-600/30 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-10 right-4 sm:bottom-16 sm:right-6 md:bottom-20 md:right-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-emerald-500/20 rounded-full blur-3xl animate-float" />
+      <div className="absolute top-10 left-4 sm:top-16 sm:left-6 md:top-20 md:left-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-indigo-600/20 rounded-full blur-3xl animate-float" />
+      <div className="absolute bottom-10 right-4 sm:bottom-16 sm:right-6 md:bottom-20 md:right-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-emerald-400/20 rounded-full blur-3xl animate-float" />
 
       <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
         <div className="relative">
@@ -126,7 +121,7 @@ export default function Features() {
               />
             </div>
 
-            {active === "Overview" && mounted && (
+            {active === "Overview" && (
               <div className="mt-10 animate-fade-in-scale">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   <Card title="Smart Appointments Management" description="Effortlessly manage multiple client bookings simultaneously with smart tracking, dynamic availability rules, and automated team confirmations." icon={<svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>} iconWrapperClassName = "w-12 h-12 rounded-lg flex items-center justify-center bg-gradient-to-br from-indigo-500 to-indigo-600 text-white drop-shadow-md" wrapperClassName = "relative" />
@@ -141,11 +136,12 @@ export default function Features() {
 
                   <Card title="Real Time Reporting" description="Track live booking analytics, appointment trends, and team performance metrics with intelligent dashboards" icon={<svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "w-12 h-12 rounded-lg flex items-center justify-center bg-gradient-to-br from-indigo-500 to-indigo-600 text-white drop-shadow-md" wrapperClassName = "relative" />
                 </div>
+                {/* <div className="hidden lg:block"><TrustBar /></div> */}
               </div>
               
             )}
 
-            {active === "Flow" && mounted && (
+            {active === "Flow" && (
               <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start animate-fade-in-scale">
                 <div className="lg:col-span-2 rounded-xl">
                   <div className="text-lg font-semibold text-neutral-900 mb-3">How Booking Process Works</div>
@@ -170,11 +166,11 @@ export default function Features() {
               </div>
             )}
 
-            {active === "Admin" && mounted && (
+            {active === "Admin" && (
               <AdminPanel />
             )}
 
-            {active === "Customer" && mounted && (
+            {active === "Customer" && (
               <CustomerPanel />
             )}
           </div>        

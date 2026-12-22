@@ -1,30 +1,54 @@
 import Image from "next/image";
 
+function buildCurrentMonth(date = new Date()) {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const today = date.getDate();
+  const monthLabel = date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const firstWeekday = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInPreviousMonth = new Date(year, month, 0).getDate();
+
+  const calendarDays: { day: number; muted: boolean; current: boolean }[] = [];
+
+  for (let i = firstWeekday - 1; i >= 0; i--) {
+    calendarDays.push({ day: daysInPreviousMonth - i, muted: true, current: false });
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    calendarDays.push({ day, muted: false, current: day === today });
+  }
+
+  const trailingDays = (7 - (calendarDays.length % 7)) % 7;
+  for (let day = 1; day <= trailingDays; day++) {
+    calendarDays.push({ day, muted: true, current: false });
+  }
+
+  return { monthLabel, calendarDays };
+}
+
 export default function FreeBookingPhoneMockup() {
   const services = [
-    { name: "Hair Cut & Styling", price: "$40", selected: true },
-    { name: "Hair Color", price: "$70", selected: false },
-    { name: "Spa & Treatment", price: "$80", selected: false },
+    { name: "Hair Cut & Styling", selected: true },
+    { name: "Hair Color", selected: false },
+    { name: "Spa & Treatment", selected: false },
   ];
 
   const timeSlots = ["10:00 AM", "11:00 AM", "12:00 PM", "02:00 PM"];
   const days = ["S", "M", "T", "W", "T", "F", "S"];
-  const mayDays = [
-    ...[28, 29, 30].map((d) => ({ day: d, muted: true })),
-    ...Array.from({ length: 31 }, (_, i) => ({ day: i + 1, muted: false })),
-  ];
+  const { monthLabel, calendarDays } = buildCurrentMonth();
 
   return (
     <div className="relative mx-auto w-full max-w-[320px]">
       <div className="relative rounded-[2rem] border-[3px] border-[#3D3AF3]/30 bg-white p-2 drop-shadow-xl">
         {/* Floating sparkle lines — top right */}
         <div className="pointer-events-none absolute -right-9 -top-12 z-20 w-10 h-26 -rotate-10">
-          <Image src="/sparkle-line.webp" alt="Sparkle Lines" width={80} height={50} className="object-contain"/>
+          <Image src="/sparkle-line.webp" alt="Sparkle Lines" width={80} height={50} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="object-contain"/>
         </div>
 
         <div className="overflow-hidden rounded-[1.6rem] bg-neutral-50">
           {/* Status bar */}
-          <div className="flex items-center justify-between px-4 py-1.5 text-xs text-neutral-500">
+          <div className="flex items-center justify-between px-4 py-1.5 text-sm text-neutral-500">
             <span>9:41</span>
             <div className="mx-auto h-4 w-16 rounded-full bg-neutral-900" />
             <span className="flex gap-0.5">
@@ -34,16 +58,16 @@ export default function FreeBookingPhoneMockup() {
           </div>
 
           <div className="space-y-4 px-3 pb-3">
-            <p className="text-sm font-semibold text-neutral-800">Your Business</p>
+            <div className="text-sm font-semibold text-neutral-800">Your Business</div>
 
             {/* Stepper */}
             <div className="flex flex-col gap-3">
-              <div className="text-sm text-center font-semibold text-neutral-800">Book Your Appointment</div>
-              <div className="flex items-center justify-between text-xs relative">
+              <div className="text-sm text-center text-neutral-800">Book Your Appointment</div>
+              <div className="flex items-center justify-between text-sm relative">
                 {["Service", "Time", "Details", "Confirm"].map((step, i) => (
                   <div key={step} className="flex flex-col items-center gap-0.5 relative z-10">
                     <span
-                      className={`flex h-4 w-4 items-center justify-center rounded-full font-bold ${
+                      className={`flex h-4 w-4 items-center justify-center rounded-full text-xs ${
                         i === 0
                           ? "bg-[#3D3AF3] text-white"
                           : i < 2
@@ -53,7 +77,7 @@ export default function FreeBookingPhoneMockup() {
                     >
                       {i + 1}
                     </span>
-                    <span className={i === 0 ? "font-semibold text-[#3D3AF3]" : "text-neutral-400"}>
+                    <span className={i === 0 ? "font-medium text-[#3D3AF3]" : "text-neutral-400"}>
                       {step}
                     </span>
                   </div>
@@ -69,7 +93,7 @@ export default function FreeBookingPhoneMockup() {
                 {services.map((s) => (
                   <div
                     key={s.name}
-                    className={`flex items-center justify-between rounded-md border drop-shadow-sm px-2 py-3 text-xs ${
+                    className={`flex items-center justify-between rounded-md border drop-shadow-sm px-2 py-3 text-sm ${
                       s.selected
                         ? "border-[#3D3AF3] bg-[#3D3AF3]/5"
                         : "border-neutral-100 bg-neutral-50"
@@ -81,21 +105,19 @@ export default function FreeBookingPhoneMockup() {
                           s.selected ? "border-[#3D3AF3] bg-[#3D3AF3]" : "border-neutral-300"
                         }`}
                       />
-                      <span className="font-medium text-neutral-700">{s.name}</span>
+                      <span className="text-xs font-medium text-neutral-700">{s.name}</span>
                     </span>
-                    <span className="font-semibold text-neutral-600">{s.price}</span>
                   </div>
                 ))}
-              </div>
-              <div className="mt-4 text-xs text-indigo-600">View More Services</div>
+              </div>              
             </div>
 
             {/* Calendar */}
+            <div className="mb-2 text-sm font-semibold text-neutral-800">Select Date &amp; Time</div>
             <div className="rounded-lg bg-white p-2 drop-shadow-sm">
-              <div className="mb-1 text-sm font-semibold text-neutral-800">Select Date &amp; Time</div>
-              <div className="mb-1 flex items-center justify-between text-xs font-semibold text-neutral-700">
+              <div className="mb-1 flex items-center justify-between text-sm font-semibold text-neutral-700">
                 <span>‹</span>
-                <span>May 2024</span>
+                <span>{monthLabel}</span>
                 <span>›</span>
               </div>
               <div className="grid grid-cols-7 gap-0.5 text-center text-xs text-neutral-400">
@@ -104,11 +126,11 @@ export default function FreeBookingPhoneMockup() {
                 ))}
               </div>
               <div className="mt-0.5 grid grid-cols-7 gap-1 text-center text-xs">
-                {mayDays.slice(0, 35).map((d, i) => (
+                {calendarDays.map((d, i) => (
                   <span
                     key={i}
                     className={`flex h-6 w-6 items-center justify-center rounded-full mx-auto ${
-                      d.day === 16 && !d.muted
+                      d.current
                         ? "bg-[#3D3AF3] font-bold text-white"
                         : d.muted
                           ? "text-neutral-300"
@@ -153,7 +175,7 @@ export default function FreeBookingPhoneMockup() {
           </span>
           <div className="text-center">
             <div className="text-sm font-bold text-neutral-900">Booking Confirmed!</div>
-            <div className="text-xs text-neutral-500">You&apos;re all set.</div>
+            <div className="text-sm text-neutral-500">You&apos;re all set.</div>
           </div>
         </div>
       </div>
