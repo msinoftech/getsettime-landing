@@ -1,9 +1,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { BASE_URL } = require("@/lib/config");
+
+const PRODUCTION_SITE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 const STATIC_PATHS = [
-  BASE_URL,
+  "/",
   "/features",
   "/pricing",
   "/blog",
@@ -38,7 +39,7 @@ function resolveSiteUrl() {
     return normalized;
   }
 
-  return BASE_URL;
+  return PRODUCTION_SITE_URL;
 }
 
 function loadBlogPaths() {
