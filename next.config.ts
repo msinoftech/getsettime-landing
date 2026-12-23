@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/contact-us",
+        destination: "/support",
+        permanent: true,
+      },
+      {
         source: "/solutions/doctor-appointment-scheduling-app",
         destination: "/solutions/doctor-appointment-scheduling-software",
         permanent: true,
