@@ -71,18 +71,30 @@ interface PricingProps {
 
 export type { PricingHeaderContent };
 
+function includedItemsHeading(previousPlanName?: string) {
+  const previous = previousPlanName?.trim();
+  return previous ? `Everything in ${previous}` : "What's included";
+}
+
+function isEnterprisePricingTier(tier: PricingTier) {
+  return tier.name.trim().toLowerCase() === "enterprise";
+}
+
 export const PricingCard: FC<{
   tier: PricingTier;
   isAnnual: boolean;
   pricingSource?: string;
-}> = ({ tier, isAnnual, pricingSource }) => {
+  previousPlanName?: string;
+}> = ({ tier, isAnnual, pricingSource, previousPlanName }) => {
   const currency = tier.currency || "INR";
   const free = isFreePricingTier(tier);
+  const enterprise = isEnterprisePricingTier(tier);
   const discountPercent = annualDiscountForTier(tier.name, tier.annualDiscountPercent);
   const monthlyPrice = Number(tier.price);
   const annualPrice = discountedPrice(monthlyPrice, discountPercent, true);
   const displayPrice = free ? 0 : isAnnual ? annualPrice : monthlyPrice;
-  const showDiscount = !free && isAnnual && discountPercent > 0 && annualPrice !== monthlyPrice;
+  const showDiscount = !free && !enterprise && isAnnual && discountPercent > 0 && annualPrice !== monthlyPrice;
+  const includedHeading = includedItemsHeading(previousPlanName);
 
   return (
     <div className={`pricing-card relative flex h-full flex-col rounded-2xl bg-white px-4 py-6 transition-transform duration-300 hover:-translate-y-2 ${tier.popular ? "border-indigo-300 drop-shadow-md ring-2 ring-indigo-200" : "drop-shadow-md"}`}>
@@ -110,19 +122,27 @@ export const PricingCard: FC<{
         </div>
 
         <div className="relative min-h-11">
-          <div className="flex items-baseline whitespace-nowrap">
-            <span className="text-4xl font-bold tabular-nums text-neutral-900">
-              {formatPrice(displayPrice, currency)}
-            </span>
-            <span className={`ml-1 text-neutral-600 ${free ? "invisible" : ""}`}>
-              /{tier.period}
-            </span>
-          </div>
-          {showDiscount && (
-            <div className="mt-1 text-sm font-medium text-emerald-600">
-              <span className="mr-1 font-normal text-neutral-400 line-through">{formatPrice(monthlyPrice, currency)}</span>
-              Save {discountPercent}% annually
+          {enterprise ? (
+            <div className="flex min-h-11 items-center">
+              <span className="text-2xl font-bold text-neutral-900">Contact team</span>
             </div>
+          ) : (
+            <>
+              <div className="flex items-baseline whitespace-nowrap">
+                <span className="text-4xl font-bold tabular-nums text-neutral-900">
+                  {formatPrice(displayPrice, currency)}
+                </span>
+                <span className={`ml-1 text-neutral-600 ${free ? "invisible" : ""}`}>
+                  /{tier.period}
+                </span>
+              </div>
+              {showDiscount && (
+                <div className="mt-1 text-sm font-medium text-emerald-600">
+                  <span className="mr-1 font-normal text-neutral-400 line-through">{formatPrice(monthlyPrice, currency)}</span>
+                  Save {discountPercent}% annually
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -138,7 +158,12 @@ export const PricingCard: FC<{
         )}
       </div>
 
-      
+      <div className="mt-4">
+        <div className="text-sm font-medium">{includedHeading}</div>
+        {!free && (
+          <div className="text-sm font-medium text-indigo-600 border-t border-neutral-200 pt-2 mt-2">Plus</div>
+        )}
+      </div>
 
       <div className="mt-4 grid flex-1 grid-cols-1 content-start gap-1">
         {tier.features.map((feature, index) => (
@@ -293,9 +318,14 @@ const PricingCardsSlider: FC<{
 
       <div className="overflow-hidden pt-4 px-2" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
         <div className="flex items-stretch gap-6 transition-transform duration-300 ease-out" style={{ transform: `translateX(${trackOffset})` }}>
-          {tiers.map((tier) => (
+          {tiers.map((tier, index) => (
             <div key={tier.name} className="pricing-slide flex flex-col py-4">
-              <PricingCard tier={tier} isAnnual={isAnnual} pricingSource={pricingSource} />
+              <PricingCard
+                tier={tier}
+                isAnnual={isAnnual}
+                pricingSource={pricingSource}
+                previousPlanName={index > 0 ? tiers[index - 1]?.name : undefined}
+              />
             </div>
           ))}
         </div>
